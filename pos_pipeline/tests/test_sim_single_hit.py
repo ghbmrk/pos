@@ -1,0 +1,30 @@
+from dataclasses import replace
+
+from pos_pipeline import sim_single_hit as S
+
+
+def test_afterimage_count_follows_tooltip():
+    assert S.afterimages(S.Case(frenzy=8)) == 10
+    assert S.afterimages(S.Case(frenzy=8, deadeye=True)) == 14
+
+
+def test_burst_is_one_plus_half_per_afterimage():
+    assert S.burst(S.Case(frenzy=8)) == 6.0
+    assert S.burst(S.Case(frenzy=8, ambush=2.0, ambush_inherit=False)) == 7.0
+
+
+def test_worldcutter_stage_rules():
+    add, _ = S.host_hit(S.Case())
+    mul, _ = S.host_hit(S.Case(stage_rule="product"))
+    assert round(add / (S.WC_L13 * S.WC_L13_TO_L20), 2) == 5.2
+    assert mul > add
+
+
+def test_cycle_gain_below_burst_and_rises_with_cdr():
+    c = S.Case(deadeye=True)
+    assert 1 < S.cycle_gain(c) < S.burst(c)
+    assert S.cycle_gain(replace(c, cdr=0.5)) > S.cycle_gain(c)
+
+
+def test_report_renders():
+    assert "Worldcutter" in S.report()
