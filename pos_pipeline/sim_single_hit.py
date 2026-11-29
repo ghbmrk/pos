@@ -4,6 +4,8 @@ Hosts are 1.0 or channelled skills PoB can't time, so this is arithmetic on tool
 0.5 skill data). Damage is relative: one plain hit of the same host = 1 for burst; one plain host spam rotation = 1 for
 cycle DPS. Generic scaling (gear, tree, supports) multiplies every row equally and is left out.
 
+One-shot budget for Worldcutter: docs/worldcutter-one-shot.md.
+
 Run: python -m pos_pipeline.sim_single_hit
 """
 from __future__ import annotations
@@ -95,9 +97,68 @@ def report() -> str:
     return "\n".join(out)
 
 
+# ---- one-shot budget (docs/worldcutter-one-shot.md) -----------------------------------------------------
+TARGETS = {                                  # boss life a single hit must remove
+    "Arbiter of Ash, pinnacle (4.27M, poe2db 0.5)": 4.27e6,
+    "Arbiter of Ash, uber (~22M, community 0.5)": 22e6,
+    "unknown 1.0 uber at 2x (44M)": 44e6,
+}
+AMBUSH_ECLIPSE = 1 + 0.03 * 30 * 1.1         # 3% per Darkness, 30 max, Grim Bargain counts 10% more
+OROS_PER_FLAME = 0.12                        # Oro's: 12% of damage as extra fire per Sacrificial Flame
+OVERCHANNEL = 1.15
+RAGE_30 = 1.30                               # 1% more attack damage per Rage (PoB 0.5), 30 Rage
+
+
+@dataclass(frozen=True)
+class Layers:
+    """1.0 multipliers on one Worldcutter release, on top of generic scaling."""
+    case: Case = Case()
+    flames: int = 0               # Sacrificial Flames when the hit lands (Oro's Sacrifice as the sword)
+    oros_copies: int = 1          # 2 = Giant's Blood second Oro's, if its per-flame line also applies
+    overchannel: bool = False
+    rage: bool = False
+
+
+def layer_product(l: Layers) -> float:
+    c = l.case
+    oros = 1 + OROS_PER_FLAME * l.flames * l.oros_copies
+    return burst(c) * oros * (OVERCHANNEL if l.overchannel else 1) * (RAGE_30 if l.rage else 1)
+
+
+def one_shot_cases() -> list[tuple[str, Layers]]:
+    lo = Case(frenzy=8, ambush=AMBUSH_ECLIPSE, ambush_inherit=False)
+    hi = Case(frenzy=8, deadeye=True, ambush=AMBUSH_ECLIPSE, stage_rule="product")
+    return [
+        ("floor: rare sword, Echo F=8, Ambush on main hit only", Layers(lo)),
+        ("+ Oro's at 10 flames", Layers(lo, flames=10)),
+        ("ceiling: Deadeye, Ambush inherited, stages multiply, Overchannel, Rage", Layers(hi, overchannel=True, rage=True)),
+        ("ceiling + Oro's at 10 flames", Layers(hi, flames=10, overchannel=True, rage=True)),
+        ("ceiling + two Oro's stacking at 10 flames", Layers(hi, flames=10, oros_copies=2, overchannel=True, rage=True)),
+    ]
+
+
+def required_generic(l: Layers, life: float) -> float:
+    """Damage per 100% attack damage (weapon x increases x supports x crit) the build needs to one-shot."""
+    dmg, _ = host_hit(l.case)
+    return life / (dmg * layer_product(l))
+
+
+def one_shot_report() -> str:
+    names = list(TARGETS)
+    out = ["| case | Worldcutter hit | 1.0 layers x | " + " | ".join(f"needed per 100%: {n}" for n in names) + " |",
+           "|---|---|---|" + "---|" * len(names)]
+    for name, l in one_shot_cases():
+        dmg, _ = host_hit(l.case)
+        cells = " | ".join(f"{required_generic(l, TARGETS[n]):,.0f}" for n in names)
+        out.append(f"| {name} | {dmg * 100:,.0f}% | {layer_product(l):.1f} | {cells} |")
+    return "\n".join(out)
+
+
 def main(argv: list[str] | None = None) -> None:
     argparse.ArgumentParser(description=__doc__).parse_args(argv)
     print(report())
+    print()
+    print(one_shot_report())
 
 
 if __name__ == "__main__":

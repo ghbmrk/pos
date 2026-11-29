@@ -28,3 +28,13 @@ def test_cycle_gain_below_burst_and_rises_with_cdr():
 
 def test_report_renders():
     assert "Worldcutter" in S.report()
+
+
+def test_one_shot_budget_orders_cases():
+    cases = dict(S.one_shot_cases())
+    life = S.TARGETS["Arbiter of Ash, pinnacle (4.27M, poe2db 0.5)"]
+    floor = S.required_generic(cases["floor: rare sword, Echo F=8, Ambush on main hit only"], life)
+    ceil = S.required_generic(cases["ceiling: Deadeye, Ambush inherited, stages multiply, Overchannel, Rage"], life)
+    assert ceil < floor
+    assert round(S.layer_product(cases["floor: rare sword, Echo F=8, Ambush on main hit only"]), 1) == 7.0
+    assert "needed per 100%" in S.one_shot_report()
