@@ -6,6 +6,26 @@ poe2db's 1.0 pages. Passive notables come from the pinned 0.5 tree (601768b). Th
 so the notable names below are placeholders for the effect they stand for: re-map them at the 1.0 repin. Knight node
 names are poe2db's translated labels, and the point costs and connections between nodes are not public yet.
 
+## Current baseline (owner, 2026-11-27 to 2026-11-29)
+
+Owner decisions in the project thread supersede the Witchhunter recommendation below:
+- **Ascendancy: Smith of Kitava** (owner: "this has weak defense otherwise"). Shades and Witchhunter both cut how many
+  hits reach you; Smith cuts how big they are (Forged in Flame 90% max res, Molten Symbol 25% phys as fire, Flowing
+  Metal armour vs elemental). Order: Forged in Flame, Molten Symbol, Flowing Metal, Kitavan Imprint (+60% Glory),
+  Manifest Weapon last (its copy uses a weapon-type attack, not Oro's Infernal Step). Sim cost vs Witchhunter: -2% to
+  -35% ([shade-decoy-infernal-step.md](shade-decoy-infernal-step.md)).
+- **Weapons:** set 1 = two Oro's via Giant's Blood; set 2 = Golem Hunger + dagger for Shadow Assault (4 Shades).
+- **Rejected for this build:** Oracle (damage only, no defence), Infernalist Demon Magus (self-buff spells buff the
+  Magus), Knight/Squire variants (Caress or Conduit charge sharing can't raise max Frenzy; Squire-as-damage ~x5-15 is a
+  fallback only if uses can't be cancelled), Blood Rage (Frenzy income isn't the bottleneck).
+- **Tree route** (0.5 tree, Warrior start, ~120 points): Savagery, Frenetic, Fervour, Unbending, Heatproof, Tempered
+  Defences, Knight of Tarcus, Bolstering Yell, Internal Bleeding, Resilient Soul, Singular Purpose, Molten Being, Prize
+  of the Hunt, Strong Chin. Script: `/mnt/project-files/research/tree-notable-path.py`; re-run on the 1.0 tree.
+- **Clear:** Infernal Step only if a use can be cancelled (keeps flames at max into bosses); otherwise Cyclone.
+- **Open 1.0 tests, in order:** afterimage replay; flame cap/decay/arena carry; cancel; Shade copies Oro's skill and
+  afterimages; boss targeting of Shades; Golem Hunger +1 limit after swapping back; Rage/Darkness shared bar
+  (Battle Trance alone: Darkness caps at 30 or 38?).
+
 ## Engine in one line
 
 Cast Infernal Step repeatedly to stack Sacrificial Flames (F). Each flame adds 3 strikes, 15% more damage and 12% extra
