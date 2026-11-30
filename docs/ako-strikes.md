@@ -42,6 +42,59 @@ Reading:
 - **Recommendation:** Infernal Step as the main skill, Worldcutter for burst, Cyclone for mapping (unchanged).
   If the replay test fails, Worldcutter + Perforate is the next pairing; check Perforate's drill hit count at 1.0.
 
+## Part 1b: Strikes unlocked by dropping Shades (no dagger set, Eclipse kept)
+
+Owner ask (cmsg_01RxGYnd78N9kMbbAJ5pWDhUYDyPNZhEoSQg6JCdsUHier): "all the strike skills then unlock to be tested".
+Without Shades, weapon set 2 can hold any weapon, so every mace, spear, quarterstaff and talisman Strike becomes usable.
+Echoing is still cast from the Oro's set; its empower has to survive the automatic swap (test 1 below).
+Numbers: `python -m pos_pipeline.sim_strikes`.
+
+Unit: base-weapon units per second = % per use x uses per second x the best non-rune base of that weapon type (PoB
+`Data/Bases`) x 3 for a good rare's local mods x Eclipse x1.9 (30 Darkness), plus one echoed use (10 afterimages) per
+12.8 s. Skill % values are PoB L20 `baseMultiplier`. Second hits and payoffs come from poe2db text, and how often
+they land is guessed (see notes). Oro's skills are shown in the same unit as a reference: Oro's 316 average already
+includes its local mods, and 10 flames.
+
+| Strike | weapon (base) | % per use | units/s | note |
+|---|---|---|---|---|
+| Infernal Step (Oro's, all tests pass) | 2H sword (Oro's) | 32 strikes | 102,696 | reference |
+| Worldcutter (Oro's, 10 flames, no Sand Stance) | 2H sword (Oro's) | 2,060% | 25,916 | reference |
+| Infernal Step (Oro's, replay first strike only) | 2H sword (Oro's) | 32 strikes | 19,790 | reference |
+| Perfect Strike | 2H mace (Ironwood Greathammer) | 1,132% | 8,163 | Perfect Timing 1,132% (normal 343%); channel |
+| Boneshatter | 2H mace | 674% | 7,462 | shockwave 724% vs primed or heavy stunned enemies, half of uses |
+| Siphoning Strike | quarterstaff | 421% | 7,354 | 624% shockwave on Shocked targets, 30% of uses |
+| Blood Hunt | spear | 730% | 7,254 | 487% payoff needs Bleeding (a physical spear can bleed) |
+| Lunar Assault | talisman | 375% | 5,940 | Werewolf; does the empower carry into shapeshift? |
+| Whirling Assault | quarterstaff | 652% | 5,806 | 4 spins guessed |
+| Ice Strike | quarterstaff | 260% | 4,727 | 3-use cycle |
+| Fangs of Frost | spear | 520% | 4,518 | second hit half of uses |
+| Tempest Flurry | quarterstaff | 188% | 4,389 | Final Strike 200% guessed |
+| Primal Strikes | spear | 468% | 3,862 | payoff half of uses |
+| Killing Palm | quarterstaff | 281% | 3,861 | |
+| Rapid Assault | spear | 702% | 3,447 | 5 flurry hits guessed |
+| Flicker Strike | quarterstaff | 327% | 3,277 | no Power Charges assumed |
+| Armour Breaker | 2H mace | 181% | 2,470 | |
+| Whirling Slash | spear | 218% | 1,618 | |
+
+Reading:
+
+- **None of the unlocked Strikes reaches the Oro's skills.** The best one, Perfect Strike, is about a third of
+  Worldcutter and about 40% of Infernal Step even in Infernal Step's failure case. Two reasons: a set-2 weapon doesn't
+  get Oro's per-flame extra fire (x2.2 at 10 flames, item stats only apply while held), and fast Strikes get almost
+  nothing from Echoing.
+- **Big single hits rank highest among them** (Perfect Strike, Boneshatter's shockwave, Blood Hunt's payoff), because
+  one echoed use every 12.8 s is a larger share of their damage. That is the same pattern as Worldcutter.
+- **Weapon set 2 is worth a skill only for utility, not damage:** Boneshatter or Staggering Palm (Quarterstaff) for
+  heavy-stun lock, or Perfect Strike as a second burst if Worldcutter's afterimages fail to copy stages.
+- **Recommendation:** keep the plan (Infernal Step, Worldcutter, Sand Stance). Test only Perfect Strike and
+  Boneshatter from this list, and only if the swap test passes.
+
+Tests at 1.0, in order:
+1. Echoing cast on the sword set, swap to a mace: does the empower survive the swap and apply to a mace Strike?
+2. Perfect Strike: do afterimages copy the Perfect Timing hit (1,132%) or the normal one (343%)?
+3. Under Eclipse, does a channelled Strike (Perfect Strike, Worldcutter) count as an Ambush on release?
+4. Boneshatter: does the 724% shockwave fire on a boss that is Primed for Stun, and how often?
+
 ## Part 2: quarterstaff Strikes for the Ako's bell build
 
 Owner ask (cmsg_01RxGYnd78N9kMbbAJ5pWDhUBjmTKhHvygzTdowEJDAxWA): "Compare best strikes for build". Read as the Strike

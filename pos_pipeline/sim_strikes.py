@@ -8,7 +8,7 @@ Run: python -m pos_pipeline.sim_strikes
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from . import sim_bells as B
 
@@ -117,7 +117,89 @@ def sword_report() -> str:
     return "\n".join(out)
 
 
+
+
+
+# --- Strikes unlocked by dropping the dagger set (owner 2026-11-30): weapon set 2 holds any weapon ---------------
+# Base damage = best non-rune base per type (PoB Data/Bases), x3 for a good rare's local mods (same for every type).
+# Skill % = PoB Data/Skills L20 baseMultiplier; second statsets read from poe2db text, uptime of conditional parts guessed.
+RARE_LOCAL = 3.0
+BASES = {  # type: (base name, average damage, attacks per second)
+    "2H mace": ("Ironwood Greathammer", 150.5, 1.0),
+    "1H mace": ("Molten Hammer", 94.0, 1.45),
+    "spear": ("Grand Spear", 70.0, 1.4),
+    "quarterstaff": ("Dreaming Quarterstaff", 116.0, 1.5),
+    "2H sword": ("Ultra Greatsword", 95.5, 1.3),
+    "talisman": ("Jade Talisman", 126.0, 1.1),
+}
+ECLIPSE = 1 + 0.03 * 30     # every attack Ambushes at max Darkness (default 30)
+
+
+@dataclass(frozen=True)
+class AnyStrike:
+    name: str
+    weapon: str
+    speed: float          # skill attack speed multiplier (1 + PoB attackSpeedMultiplier/100)
+    per_use: float        # % attack damage on one target per use (incl. guessed share of conditional parts)
+    uses_per_cycle: float = 1.0
+    note: str = ""
+
+
+def any_strikes() -> list[AnyStrike]:
+    return [
+        AnyStrike("Perfect Strike", "2H mace", 0.30, 1132, note="Perfect Timing 1,132% (normal 343%); channel"),
+        AnyStrike("Boneshatter", "2H mace", 0.60, 312 + 0.5 * 724, note="shockwave 724% vs Primed/heavy stunned, half of uses"),
+        AnyStrike("Armour Breaker", "2H mace", 0.80, 181),
+        AnyStrike("Blood Hunt", "spear", 1.00, 243 + 487, note="payoff 487% needs Bleeding (rare spear can bleed)"),
+        AnyStrike("Fangs of Frost", "spear", 0.85, 296 + 0.5 * 449, note="second hit 449%, half of uses"),
+        AnyStrike("Primal Strikes", "spear", 0.80, 250 + 0.5 * 435, note="payoff 435%, half of uses"),
+        AnyStrike("Rapid Assault", "spear", 0.40, 5 * 78 + 312, note="flurry hits guessed at 5 + final 312%"),
+        AnyStrike("Whirling Slash", "spear", 0.70, 218, note="staged"),
+        AnyStrike("Ice Strike", "quarterstaff", 1.40 * 3 / 4, (187 + 187 + 405) / 3, note="3-use cycle, final 405% at half speed"),
+        AnyStrike("Tempest Flurry", "quarterstaff", 1.40, (140 + 140 + 270 + 200) / 4, note="Final Strike damage guessed 200%"),
+        AnyStrike("Flicker Strike", "quarterstaff", 0.50, 327, note="+2 Strikes per Power Charge (none assumed)"),
+        AnyStrike("Killing Palm", "quarterstaff", 0.75, 281),
+        AnyStrike("Siphoning Strike", "quarterstaff", 1.00, 234 + 0.3 * 624, note="624% shockwave on Shocked targets, 30% of uses"),
+        AnyStrike("Whirling Assault", "quarterstaff", 0.85 / 2.0, 163 * 4, note="+1 s attack time folded into speed; 4 spins guessed"),
+        AnyStrike("Lunar Assault", "talisman", 1.10, 125 * 3, note="Werewolf combo, 3 hits guessed; does Echoing carry into shapeshift?"),
+    ]
+
+
+def any_score(s: AnyStrike) -> float:
+    """Base-weapon units per second under Eclipse, with one echoed use per 12.8 s (empower must survive the swap)."""
+    name, avg, aps = BASES[s.weapon]
+    use_time = 1 / (aps * s.speed * (1 + INC_AS))
+    base = s.per_use / use_time
+    echo = 0.5 * A * s.per_use / max(ECHO_CD, use_time)
+    return (base + echo) * ECLIPSE * avg * RARE_LOCAL / 100
+
+
+def oro_reference() -> list[tuple[str, float]]:
+    """The Oro's skills in the same units (Oro's 316 average already includes its local mods), no Shades."""
+    from .sim_compare import Layers, infernal_step, W_ORO
+    nos = Layers(shades=0)
+    wc = SwordStrike("Worldcutter", 20.60, 1, 2.67 / (1 + INC_AS))
+    wc_base = wc.pct * wc.hits * 100
+    wc_pct = (wc_base / wc.use_time + 0.5 * A * wc_base / ECHO_CD) * (1 + 0.12 * FLAMES)
+    return [
+        ("Infernal Step (Oro's, all tests pass)", infernal_step(nos) * ECLIPSE * W_ORO / 100),
+        ("Infernal Step (Oro's, replay first strike only)", infernal_step(replace(nos, echo_whole_use=False)) * ECLIPSE * W_ORO / 100),
+        ("Worldcutter (Oro's, 10 flames, no Sand Stance)", wc_pct * ECLIPSE * W_ORO / 100),
+    ]
+
+
+def any_report() -> str:
+    out = ["| Strike | weapon (base) | % per use | units/s | note |", "|---|---|---|---|---|"]
+    for n, v in oro_reference():
+        out.append(f"| {n} | 2H sword (Oro's) | - | {v:,.0f} | reference |")
+    for s in sorted(any_strikes(), key=lambda s: -any_score(s)):
+        out.append(f"| {s.name} | {s.weapon} ({BASES[s.weapon][0]}) | {s.per_use:,.0f}% | {any_score(s):,.0f} | {s.note} |")
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     print(report())
     print()
     print(sword_report())
+    print()
+    print(any_report())
