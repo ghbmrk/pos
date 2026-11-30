@@ -16,3 +16,10 @@ def test_infernal_step_tops_sword_strikes():
     best = max(S.sword_score(s) for s in S.sword_strikes())
     assert infernal_step(Layers()) > best
     assert max(S.sword_strikes(), key=S.sword_score).name == "Worldcutter"
+
+
+def test_unlocked_strikes_below_oro_skills():
+    refs = dict(S.oro_reference())
+    best = max(S.any_score(s) for s in S.any_strikes())
+    assert best < min(refs.values())
+    assert max(S.any_strikes(), key=S.any_score).name == "Perfect Strike"
