@@ -32,6 +32,9 @@ rate and assumed Oro's-level Frenzy, so they are superseded. The parallel-rechar
 | Smith of Kitava | Smith, Glory edge removed (Eclipse uptime equal) | 1.1 | 3.1 | 4.7 | 35,230% | 10,887% |
 | Infiltrator | Infiltrator, Eclipse uptime already full (Smith's Glory edge worth nothing) | 1.1 | 3.1 | 6.1 | 41,066% | 13,193% |
 | Deadeye | Deadeye, Eclipse uptime already full | 2.8 | 6.3 | 4.7 | 62,482% | 14,363% |
+| Infiltrator | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 6.1 | 8.1 | 6.1 | 64,485% | 14,290% |
+| Deadeye | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 8.0 | 14.0 | 4.7 | 99,084% | 15,876% |
+| Smith of Kitava | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 7.1 | 9.1 | 4.7 | 82,109% | 15,897% |
 | Infiltrator | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 6.1 | 75,580% | 15,416% |
 | Deadeye | Oro's-level income: 8 Frenzy every cast | 8.0 | 14.0 | 4.7 | 99,084% | 15,876% |
 | Smith of Kitava | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 4.7 | 88,099% | 16,365% |
@@ -55,9 +58,35 @@ defence, which serves the no-death goal. Switch to Deadeye if Worldcutter is pla
 1.0 test shows a hand-cast Mark coexists with Called Shots: then Deadeye leads sustained (+15%) and burst (about 2x).
 Infiltrator ranks last for this build.
 
+**With the max-Frenzy plan below,** Deadeye and Smith tie on sustained damage (about 15.9k%/s). Deadeye's burst is
+about 20% higher (99k% against 82k%), and Smith keeps the better defence. The choice then comes down to survival
+against one-shot burst.
+
+## Reaching max Frenzy (owner: "2.8 frenzies is too low. Let's figure out how to hit max")
+
+Every Frenzy source in the pinned data (tree, supports, skills, uniques, runes, soul cores) was checked against a rare 2H
+sword with no Rage and no Parry. Two levers do the work:
+
+1. **More gain events.** Combat Frenzy (Persistent buff, 30 Spirit) gives a Frenzy when you Freeze, Electrocute or Pin,
+   with an internal cooldown of 6.1 s at L20, 5.1 s at 20% quality (PoB). Cold damage on the sword gives Freeze. That
+   runs alongside Sniper's Mark, which is limited to one Mark at a time.
+2. **Doubling each gain.** "Chance when you gain a Frenzy Charge to gain an additional Frenzy Charge" is a single stat,
+   so its sources add up: Avidity 50% (Deadeye), **Opiloti's Soul Core of Assault 50% (weapon socket, any class)**,
+   Idol of Kraityn 15% (gloves, bonded +1 max Frenzy), Frenetic 10% (tree). Deadeye with Opiloti's reaches 100%, so
+   every gain counts twice.
+
+Result (the "max plan" rows): Deadeye reaches the 8-Frenzy cap on every cast, with about 1 charge to spare. Smith gets to
+about 7 and Infiltrator to about 6. Without Combat Frenzy, Deadeye drops to about 4. Ruled out: Blood Rage (Rage fights
+Darkness), Engage, Frenzied Riposte and Disengage (Parry needs a buckler; Disengage needs a spear), Cull the Weak and
+Mist Raven (they cull, which happens at most once per boss), Valako's Roar (needs Lightning hits taken), Resonance
+(rotates Frenzy sources into Power).
+
 ## 1.0 tests
 
 1. Hand-cast Sniper's Mark while Called Shots has marked the boss: are both kept, or does one replace the other?
 2. Expert Planning: do the stored Echoing uses recharge one at a time?
 3. How much Frenzy does Sand Scour spend to enter Sand Stance, and how often?
 4. Eclipse uptime on a boss with and without Kitavan Imprint.
+5. Combat Frenzy on a boss: how often does Worldcutter's cold portion Freeze it, and does freeze buildup slow after
+   each Freeze?
+6. Additional-charge chance above 100%: is it capped at one extra charge, and does Opiloti's core add to Avidity?

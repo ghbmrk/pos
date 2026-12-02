@@ -25,6 +25,9 @@ MAX_FRENZY = 8           # 3 + Fervour 2 + Frenetic + Prize of the Hunt + Savage
 SHADES = 5               # 3 + Dissimulation + Deceptive Coin (main tree, any class)
 ECLIPSE_MAX = 0.03 * 30  # 3% more per Darkness in an Ambush, 30 Darkness
 ECLIPSE_UPTIME = 0.7     # GUESS: share of the fight under Eclipse
+COMBAT_FRENZY_CD = 5.1   # Combat Frenzy L20 6.1 s, Q20 -1 s (PoB: -50 ms per quality); needs Freeze/Electrocute/Pin
+# "chance when you gain a Frenzy Charge to gain an additional Frenzy Charge" (one stat, so sources add; cap 100%):
+AVIDITY, OPILOTI, KRAITYN, FRENETIC = 0.5, 0.5, 0.15, 0.10   # Deadeye / weapon Soul Core / gloves Idol / tree
 
 
 @dataclass(frozen=True)
@@ -35,7 +38,8 @@ class Asc:
     parallel_recharge: bool = False  # True: each stored use recharges on its own (rate x uses). Default: one at a time
     called_shots: bool = False
     manual_mark_too: bool = False  # hand-cast Mark alongside Called Shots (UNVERIFIED: Mark limit per target)
-    avidity: bool = False          # 50% chance for an extra Frenzy on gain
+    extra: float = 0.0             # summed "additional Frenzy Charge" chance (Avidity, Opiloti's core, Kraityn, Frenetic)
+    combat_frenzy: bool = False    # Combat Frenzy with a Freeze source (cold on the sword); boss re-freeze UNVERIFIED
     thrilling: bool = False        # 50% chance to double consumed-Frenzy benefit
     glory_more: float = 0.0        # Kitavan Imprint: +60% Glory -> longer Eclipse uptime (GUESS: linear)
     sand_frenzy: float = 1.0       # Frenzy spent per Echoing cycle by Sand Scour to enter Sand Stance
@@ -49,7 +53,9 @@ def frenzy_rate(a: Asc) -> float:
         r = 1 / CALLED_SHOTS + (a.cdr / MARK_CD if a.manual_mark_too else 0.0)
     else:
         r = a.cdr / MARK_CD
-    return r * (1.5 if a.avidity else 1.0)
+    if a.combat_frenzy:
+        r += 1 / COMBAT_FRENZY_CD
+    return r * (1 + min(1.0, a.extra))
 
 
 def echo_rate(a: Asc) -> float:
@@ -82,7 +88,7 @@ def dps(a: Asc) -> dict[str, float]:
 
 
 INFILTRATOR = Asc("Infiltrator", cdr=1.3, echo_uses=2)
-DEADEYE = Asc("Deadeye", called_shots=True, avidity=True, thrilling=True)
+DEADEYE = Asc("Deadeye", called_shots=True, extra=AVIDITY, thrilling=True)
 SMITH = Asc("Smith of Kitava", glory_more=0.6)
 ASCS = (INFILTRATOR, DEADEYE, SMITH)
 
@@ -99,6 +105,9 @@ def cases() -> list[tuple[str, Asc]]:
         ("Infiltrator, Eclipse uptime already full (Smith's Glory edge worth nothing)", replace(INFILTRATOR, uptime=1.0)),
         ("Deadeye, Eclipse uptime already full", replace(DEADEYE, uptime=1.0)),
     ]
+    gear = OPILOTI + KRAITYN + FRENETIC
+    for a in ASCS:
+        out.append(("max plan: + Opiloti's core, Kraityn idol, Combat Frenzy", replace(a, extra=a.extra + gear, combat_frenzy=True)))
     for a in ASCS:
         out.append(("Oro's-level income: 8 Frenzy every cast", replace(a, frenzy_override=MAX_FRENZY)))
     return out
