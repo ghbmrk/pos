@@ -57,7 +57,7 @@ Reading:
   Shade and Stolen Sight evasion; Deadeye's Tailwind), crit nodes (Stolen Sight, Bullseye), and Sand Scour spending
   more than 1 Frenzy per cycle.
 
-**Recommendation:** Smith of Kitava as the baseline. Damage is within about 10% of the others, and Smith brings the best
+**Recommendation (revised, owner: Smith's defence is largely Oro's-dependent): Deadeye.** Originally: Smith of Kitava as the baseline. Damage is within about 10% of the others, and Smith brings the best
 defence, which serves the no-death goal. Switch to Deadeye if Worldcutter is played as a one-shot per phase, or if the
 1.0 test shows a hand-cast Mark coexists with Called Shots: then Deadeye leads sustained (+15%) and burst (about 2x).
 Infiltrator ranks last for this build.
