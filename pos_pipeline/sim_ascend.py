@@ -110,7 +110,7 @@ def cases() -> list[tuple[str, Asc]]:
     for a in ASCS:
         out.append(("max plan: + Opiloti's core, Kraityn idol, Combat Frenzy", replace(a, extra=a.extra + gear, combat_frenzy=True)))
     for a in (DEADEYE, SMITH):
-        out.append(("max plan + Golem Hunger dagger set (Shadow Assault makes the Shades, +1 limit)",
+        out.append(("max plan + Golem Hunger +1 limit, only if it survives the swap back to the sword (UNLIKELY)",
                     replace(a, extra=a.extra + gear, combat_frenzy=True, shades=SHADES + 1)))
     for a in ASCS:
         out.append(("Oro's-level income: 8 Frenzy every cast", replace(a, frenzy_override=MAX_FRENZY)))

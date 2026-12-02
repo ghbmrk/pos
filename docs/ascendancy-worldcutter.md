@@ -9,7 +9,8 @@ the bar, so Blood Rage is out. Numbers: `python -m pos_pipeline.sim_ascend`. Thi
 Shades (5: base 3, plus Dissimulation and Deceptive Coin from the main tree) and the product rule for copies are the
 same for all three. Shades copy your attacks only when they Ambush; Eclipse makes every attack count as from Stealth,
 so every attack Ambushes. Shades are created by Shadow Assault (dagger set, Golem Hunger +1 limit) or, for Infiltrator
-only, by Scapegoat when you are hit. The "without Shades" column shows how much of the total the Shades carry (x3.5).
+only, by Scapegoat when you are hit. Golem Hunger's +1 limit is an item stat, so it most likely applies only while the
+dagger is held: on the sword set the limit is 5 (owner suspicion, same rule as Oro's per-flame fire). The "without Shades" column shows how much of the total the Shades carry (x3.5).
 
 **Frenzy without Oro's.** The only source left is Sniper's Mark: 1 Frenzy per crit activation, 6 s cooldown.
 - Deadeye's Called Shots applies the Mark "every five seconds". When the Mark is consumed it goes to *another* enemy,
@@ -37,8 +38,8 @@ rate and assumed Oro's-level Frenzy, so they are superseded. The parallel-rechar
 | Infiltrator | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 6.1 | 8.1 | 6.1 | 5 | 64,485% | 14,290% | 4,083% |
 | Deadeye | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 8.0 | 14.0 | 4.7 | 5 | 99,084% | 15,876% | 4,536% |
 | Smith of Kitava | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 7.1 | 9.1 | 4.7 | 5 | 82,109% | 15,897% | 4,542% |
-| Deadeye | max plan + Golem Hunger dagger set (Shadow Assault makes the Shades, +1 limit) | 8.0 | 14.0 | 4.7 | 6 | 113,239% | 18,143% | 4,536% |
-| Smith of Kitava | max plan + Golem Hunger dagger set (Shadow Assault makes the Shades, +1 limit) | 7.1 | 9.1 | 4.7 | 6 | 93,839% | 18,168% | 4,542% |
+| Deadeye | max plan + Golem Hunger +1 limit, only if it survives the swap back to the sword (UNLIKELY) | 8.0 | 14.0 | 4.7 | 6 | 113,239% | 18,143% | 4,536% |
+| Smith of Kitava | max plan + Golem Hunger +1 limit, only if it survives the swap back to the sword (UNLIKELY) | 7.1 | 9.1 | 4.7 | 6 | 93,839% | 18,168% | 4,542% |
 | Infiltrator | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 6.1 | 5 | 75,580% | 15,416% | 4,405% |
 | Deadeye | Oro's-level income: 8 Frenzy every cast | 8.0 | 14.0 | 4.7 | 5 | 99,084% | 15,876% | 4,536% |
 | Smith of Kitava | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 4.7 | 5 | 88,099% | 16,365% | 4,676% |
