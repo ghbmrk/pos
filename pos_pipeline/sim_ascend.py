@@ -46,6 +46,7 @@ class Asc:
     frenzy_override: float | None = None   # force Frenzy per cast (Oro's-level income = MAX_FRENZY)
     echo_sand: bool = False
     uptime: float = ECLIPSE_UPTIME
+    shades: int = SHADES
 
 
 def frenzy_rate(a: Asc) -> float:
@@ -81,7 +82,7 @@ def dps(a: Asc) -> dict[str, float]:
     base = (WC_PCT + SANDSTORM) / USE_TIME
     echoed = WC_PCT + (SANDSTORM if a.echo_sand else 0.0)
     echo = 0.5 * afterimages(a) * echoed * echo_rate(a)
-    mult = (1 + 0.5 * SHADES) * eclipse(a)
+    mult = (1 + 0.5 * a.shades) * eclipse(a)
     burst = (WC_PCT + SANDSTORM + 0.5 * afterimages(a) * echoed) * mult   # one empowered use
     return {"F": frenzy_per_cast(a), "A": afterimages(a), "echo_per_s": echo_rate(a),
             "total": (base + echo) * mult, "burst": burst}
@@ -108,18 +109,22 @@ def cases() -> list[tuple[str, Asc]]:
     gear = OPILOTI + KRAITYN + FRENETIC
     for a in ASCS:
         out.append(("max plan: + Opiloti's core, Kraityn idol, Combat Frenzy", replace(a, extra=a.extra + gear, combat_frenzy=True)))
+    for a in (DEADEYE, SMITH):
+        out.append(("max plan + Golem Hunger dagger set (Shadow Assault makes the Shades, +1 limit)",
+                    replace(a, extra=a.extra + gear, combat_frenzy=True, shades=SHADES + 1)))
     for a in ASCS:
         out.append(("Oro's-level income: 8 Frenzy every cast", replace(a, frenzy_override=MAX_FRENZY)))
     return out
 
 
 def report() -> str:
-    out = ["| ascendancy | case | Frenzy/cast | afterimages | empowered uses/min | burst (one use) | %/s |",
-           "|---|---|---|---|---|---|---|"]
+    out = ["| ascendancy | case | Frenzy/cast | afterimages | empowered uses/min | Shades | burst (one use) | %/s |"
+           " %/s without Shades |",
+           "|---|---|---|---|---|---|---|---|---|"]
     for case, a in cases():
-        d = dps(a)
-        out.append(f"| {a.name} | {case} | {d['F']:.1f} | {d['A']:.1f} | {60 * d['echo_per_s']:.1f} | "
-                   f"{d['burst']:,.0f}% | {d['total']:,.0f}% |")
+        d, d0 = dps(a), dps(replace(a, shades=0))
+        out.append(f"| {a.name} | {case} | {d['F']:.1f} | {d['A']:.1f} | {60 * d['echo_per_s']:.1f} | {a.shades} | "
+                   f"{d['burst']:,.0f}% | {d['total']:,.0f}% | {d0['total']:,.0f}% |")
     return "\n".join(out)
 
 

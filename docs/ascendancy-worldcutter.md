@@ -7,7 +7,9 @@ the bar, so Blood Rage is out. Numbers: `python -m pos_pipeline.sim_ascend`. Thi
 
 **Unit.** % attack damage per second on one target. All three hold the same sword, so the weapon cancels out.
 Shades (5: base 3, plus Dissimulation and Deceptive Coin from the main tree) and the product rule for copies are the
-same for all three.
+same for all three. Shades copy your attacks only when they Ambush; Eclipse makes every attack count as from Stealth,
+so every attack Ambushes. Shades are created by Shadow Assault (dagger set, Golem Hunger +1 limit) or, for Infiltrator
+only, by Scapegoat when you are hit. The "without Shades" column shows how much of the total the Shades carry (x3.5).
 
 **Frenzy without Oro's.** The only source left is Sniper's Mark: 1 Frenzy per crit activation, 6 s cooldown.
 - Deadeye's Called Shots applies the Mark "every five seconds". When the Mark is consumed it goes to *another* enemy,
@@ -21,23 +23,25 @@ rate and assumed Oro's-level Frenzy, so they are superseded. The parallel-rechar
 
 ## Result
 
-| ascendancy | case | Frenzy/cast | afterimages | empowered uses/min | burst (one use) | %/s |
-|---|---|---|---|---|---|---|
-| Infiltrator | Sniper's Mark only (default) | 1.1 | 3.1 | 6.1 | 35,230% | 11,318% |
-| Deadeye | Sniper's Mark only (default) | 2.8 | 6.3 | 4.7 | 53,603% | 12,322% |
-| Smith of Kitava | Sniper's Mark only (default) | 1.1 | 3.1 | 4.7 | 41,066% | 12,690% |
-| Infiltrator | Infiltrator, stored uses recharge in parallel | 0.1 | 2.1 | 12.2 | 28,962% | 11,915% |
-| Deadeye | Deadeye, hand-cast Mark also sits on the boss | 6.0 | 11.1 | 4.7 | 81,809% | 14,526% |
-| Deadeye | Deadeye, no Sand Stance Frenzy cost | 3.8 | 7.8 | 4.7 | 62,417% | 13,011% |
-| Smith of Kitava | Smith, Glory edge removed (Eclipse uptime equal) | 1.1 | 3.1 | 4.7 | 35,230% | 10,887% |
-| Infiltrator | Infiltrator, Eclipse uptime already full (Smith's Glory edge worth nothing) | 1.1 | 3.1 | 6.1 | 41,066% | 13,193% |
-| Deadeye | Deadeye, Eclipse uptime already full | 2.8 | 6.3 | 4.7 | 62,482% | 14,363% |
-| Infiltrator | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 6.1 | 8.1 | 6.1 | 64,485% | 14,290% |
-| Deadeye | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 8.0 | 14.0 | 4.7 | 99,084% | 15,876% |
-| Smith of Kitava | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 7.1 | 9.1 | 4.7 | 82,109% | 15,897% |
-| Infiltrator | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 6.1 | 75,580% | 15,416% |
-| Deadeye | Oro's-level income: 8 Frenzy every cast | 8.0 | 14.0 | 4.7 | 99,084% | 15,876% |
-| Smith of Kitava | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 4.7 | 88,099% | 16,365% |
+| ascendancy | case | Frenzy/cast | afterimages | empowered uses/min | Shades | burst (one use) | %/s | %/s without Shades |
+|---|---|---|---|---|---|---|---|---|
+| Infiltrator | Sniper's Mark only (default) | 1.1 | 3.1 | 6.1 | 5 | 35,230% | 11,318% | 3,234% |
+| Deadeye | Sniper's Mark only (default) | 2.8 | 6.3 | 4.7 | 5 | 53,603% | 12,322% | 3,521% |
+| Smith of Kitava | Sniper's Mark only (default) | 1.1 | 3.1 | 4.7 | 5 | 41,066% | 12,690% | 3,626% |
+| Infiltrator | Infiltrator, stored uses recharge in parallel | 0.1 | 2.1 | 12.2 | 5 | 28,962% | 11,915% | 3,404% |
+| Deadeye | Deadeye, hand-cast Mark also sits on the boss | 6.0 | 11.1 | 4.7 | 5 | 81,809% | 14,526% | 4,150% |
+| Deadeye | Deadeye, no Sand Stance Frenzy cost | 3.8 | 7.8 | 4.7 | 5 | 62,417% | 13,011% | 3,717% |
+| Smith of Kitava | Smith, Glory edge removed (Eclipse uptime equal) | 1.1 | 3.1 | 4.7 | 5 | 35,230% | 10,887% | 3,111% |
+| Infiltrator | Infiltrator, Eclipse uptime already full (Smith's Glory edge worth nothing) | 1.1 | 3.1 | 6.1 | 5 | 41,066% | 13,193% | 3,770% |
+| Deadeye | Deadeye, Eclipse uptime already full | 2.8 | 6.3 | 4.7 | 5 | 62,482% | 14,363% | 4,104% |
+| Infiltrator | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 6.1 | 8.1 | 6.1 | 5 | 64,485% | 14,290% | 4,083% |
+| Deadeye | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 8.0 | 14.0 | 4.7 | 5 | 99,084% | 15,876% | 4,536% |
+| Smith of Kitava | max plan: + Opiloti's core, Kraityn idol, Combat Frenzy | 7.1 | 9.1 | 4.7 | 5 | 82,109% | 15,897% | 4,542% |
+| Deadeye | max plan + Golem Hunger dagger set (Shadow Assault makes the Shades, +1 limit) | 8.0 | 14.0 | 4.7 | 6 | 113,239% | 18,143% | 4,536% |
+| Smith of Kitava | max plan + Golem Hunger dagger set (Shadow Assault makes the Shades, +1 limit) | 7.1 | 9.1 | 4.7 | 6 | 93,839% | 18,168% | 4,542% |
+| Infiltrator | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 6.1 | 5 | 75,580% | 15,416% | 4,405% |
+| Deadeye | Oro's-level income: 8 Frenzy every cast | 8.0 | 14.0 | 4.7 | 5 | 99,084% | 15,876% | 4,536% |
+| Smith of Kitava | Oro's-level income: 8 Frenzy every cast | 8.0 | 10.0 | 4.7 | 5 | 88,099% | 16,365% | 4,676% |
 
 Reading:
 
