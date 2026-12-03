@@ -184,6 +184,22 @@ combine. Finalist 1 is the only one with an unbounded scalar and the only one th
 with additive cloning (2H sword Strikes with Echoing afterimages and Shades). Finalist 2 is the
 most likely to work and converts a cooldown limit into an attack-speed limit.
 
-## Comparison with earlier passes
+## Comparison with earlier passes (after ranking)
 
-(Filled after ranking; see below.)
+Grep of `docs/` for each finalist's key terms:
+
+| Finalist | Earlier mention | Status |
+|---|---|---|
+| 1 Hiltless self-Blood-Loss | none; earlier Blood Loss work is enemy-side only (Rending Dash, `adversarial-1-0-scaling.md` F10) | **new** |
+| 2 Scrap Collector x Cluster Grenade | none (Scrap Collector, Ordnance, Cluster Grenade absent) | **new** |
+| 2 (part) Uhtred's penalty voided by Ordnance | Uhtred's cooldown flood seen (`adversarial-1-0-scaling.md` F7) | seen; the Ordnance pairing is new |
+| 3 Nightmare demon swarm | Nightmare noted as a weak Glory source (`off-intent-scaling-1-0.md`) | **new angle** (limit escape + Eclipse pause) |
+| 4 Eclipse x Cloak of Darkness | open test 6 in `build-additive-first-principles.md` | seen |
+| 5 Spectral Impales into Blade Vortex | none | new, low p |
+| Watch: necrotic self-spread | none | new |
+| Bounded: Ezomyte Standard, Honourbound | listed in `theorycraft-squire.md` | seen |
+
+Two of the top three are new and come from 1.0 pages that post-date the 2026-11-25 census
+(Hiltless, Scrap Collector, Nightmare's 13 Glory and 20 s numbers). Recommendation: add these
+names to `tools/census/new_1_0.json` at the next census rerun, and put the four gate tests on the
+1.0 launch checklist next to the Dec 7 patch-notes read.
