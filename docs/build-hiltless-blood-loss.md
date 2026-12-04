@@ -87,6 +87,25 @@ Reading:
   only on afterimage leech: with 0 afterimages it collapses to x0.06. Life sits at 30-40%. Assumes both copies' lines
   stack and a Strike hits with both swords.
 
+## Owner assumption: a support adds Blood-Soaked consumption
+
+Owner 2026-12-04 (cmsg_01RxGYnd78N9kMbbAJ5pWDhU3Scvgdg5rbxrUCJKey7ZZE): assume a support can make a skill consume
+Blood-Soaked. Then any skill is a consumer, and the best one is Worldcutter itself, so Hiltless simply replaces the rare
+sword in the Worldcutter plan and keeps all of its other multipliers (staging, Eclipse, Shades, Echo). Worldcutter as
+the only attack (0.55 uses/s at 2.67 s attack time, ~+50% speed, 2,060% per full hit), vs the same rotation on a rare:
+
+| case | Blood Loss held | vs rare Worldcutter | after the support slot (~x0.8, guess) | min life |
+|---|---|---|---|---|
+| reset on consume | 640 per use | x1.5 | x1.2 | 92% |
+| decay, tau 4 s | 1,760 | x3.1 | x2.5 | 92% |
+| no decay, 60 s fight | 21,120 | x18 | x15 | 92% |
+
+Slow uses mean few paid attacks: life never drops below ~92%, which removes most of the defence cost below. The fast
+generic Strike holds more Blood Loss (6.5k at tau 4) but loses Worldcutter's per-hit size; at tau 4 the two land close
+(generic x1.28 vs the plan before Eclipse and Shades; Worldcutter-Hiltless x2.5 on top of the full plan), so the
+Worldcutter host wins once the plan's other multipliers are counted. Untested option: a fast non-consuming builder
+between Worldcutter casts raises Blood Loss toward r x L x tau, at the cost of Worldcutter uptime.
+
 ## Defence cost
 
 With Vaal Pact and 8% per attack, life averages 82% and dips to 53% in the best case, with no flasks and no
@@ -107,7 +126,8 @@ Rule: stop attacking at ~30% life (the sim's floor), and treat untargetable phas
 
 ## Recommendation
 
-Keep Worldcutter on a rare sword as the main plan. Hiltless becomes the upgrade only if gate 1 passes and gate 2 shows
+Keep Worldcutter on a rare sword as the main plan. Under the owner's support assumption, the upgrade is Hiltless as
+the Worldcutter weapon (about x2.5 at tau 4 s, x15 with no decay, life stays above ~90%). Otherwise it becomes the upgrade only if gate 1 passes and gate 2 shows
 tau >= ~3 s or no decay; with no decay it dominates (x3-10 over the plan). Build around maximum life, not attack
 speed, and keep A = 12 for its leech as much as its damage. One Hiltless, not two.
 
