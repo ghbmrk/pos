@@ -144,3 +144,81 @@ P = 3+2+1+1 = 7 with Powertread; One with the Storm makes Flicker count P+1.
 7. Do afterimages inherit One with the Storm's extra counted charge and Heightened Charges' doubled strikes?
 
 Sources: https://poe2db.tw/us/Echoing_Strikes, https://poe2db.tw/us/Flicker_Strike
+
+## Meta-competitive version (owner 2026-12-04: assume afterimages are perfect copies)
+
+Assumption given by the owner: each afterimage repeats the whole Flicker use, with the same consumed and counted
+Power Charges (reading (a)). Everything else below is sourced from poe2db (fetched 2026-12-04) or marked inference.
+The meta anchor is the published Flicker Strike Invoker (maxroll guide, EA patch, read 2026-12-04): Invoker
+(Grace / Protect me from Harm / Sunder / Blizzard), Combat Frenzy + Resonance for Power Charges, max 7 Power,
+Perpetual Charge + quality, Herald of Ice, Atziri's Disdain, evasion/ES body (600 evasion, 240 ES), all resistances
+including chaos capped at 75%. The guide gives no DPS numbers, so the comparison below is relative to that build.
+
+### Choice of chassis: Invoker, not Deadeye (recommendation)
+
+| | Invoker + Echoing | Deadeye + Echoing |
+|---|---|---|
+| Afterimages at F=8 (Heightened on Echoing) | 2 + 1.2 x 8 = 11.6 | 2 + 1.6 x 8 = 14.8 (Thrilling Chase) |
+| Echo factor 1 + 0.5A | 6.8 | 8.4 |
+| Other offence | Sunder: crits ignore non-negative elemental res; +10% cold/lightning as extra | Avidity (Frenzy refill) |
+| Defence | Protect me from Harm (evasion counts for armour PDR); Spirit from body armour | Tailwind (lost on hit) |
+
+Deadeye's edge is x1.24 on damage. Sunder alone plausibly matches that against resistant bosses once damage is
+largely cold/lightning (inference: depends on boss resistances at 1.0), and Invoker keeps the meta defence. So the
+competitive version is the meta Invoker chassis with Echoing added, not a new chassis.
+
+### The one structural change: drop Resonance
+
+The meta build uses Resonance (keystone: Gain Power Charges instead of Frenzy, Frenzy instead of Endurance,
+Endurance instead of Power) so Combat Frenzy feeds Power. Echoing needs Frenzy, so Resonance goes and both pools
+need their own income:
+- Frenzy (8 per Echoing cast): Combat Frenzy (Frenzy on Freeze/Electrocute/Pin, once per ~6-7 s), Eternal Fervour
+  (timeless-jewel small node: 10% chance to gain a Frenzy Charge on Hit; Flicker lands ~20 hits per use, more if
+  afterimage hits count as yours, which a perfect copy implies), Valako's Roar charm, Frenetic (10% extra).
+- Power (7 per Flicker): Lingering Illusion (dodge-roll copies drop Remnants granting a Power Charge, 28-76% chance
+  of an extra), Eternal Subjugation (15% Power on crit, same timeless jewel family), Breath of the Mountains charm,
+  Thirst for Power (25% extra), Lust for Power (10% extra). Flicker cannot gain Power during its own use.
+- Serpent's Egg (amulet): "Gain an additional Charge when you gain a Charge" doubles both pools' income. It is
+  optional in the meta build; here it is core.
+
+### Full layout
+
+- Weapon set 1: any low-requirement sword; skill bar: Echoing Strikes (Heightened Charges, Perpetual Charge).
+- Weapon set 2: best rare physical/crit quarterstaff (Duality is the unique option). Flicker Strike: Heightened
+  Charges, Perpetual Charge, Close Combat I, Brutality or an elemental-conversion support to suit Sunder, plus the
+  meta's damage supports. Herald of Ice / Herald of Thunder as in the meta build.
+- Spirit (Grace scales Spirit from body evasion/ES): Herald of Ice, Ghost Dance (ES from evasion on hit),
+  Lingering Illusion (Power income and decoys), Wind Dancer if Spirit allows. Combat Frenzy for Frenzy.
+- Tree: meta Invoker tree minus Resonance, plus Fervour (+2 Frenzy), Overflowing Power (+2 Power), One with the
+  Storm (+1 counted Power on quarterstaff skills), Thirst for Power, and Cooldown Recovery notables near the path
+  (Temporal Mastery 16%, Multitasking 12%, Forthcoming 10%). Tree positions are not verified against the 1.0 tree.
+- Gear: Atziri's Disdain helmet (as meta), evasion/ES body, Serpent's Egg amulet, Powertread boots (+1 Power, crit
+  damage per Power) or rare boots with movement speed and resistances, resistances incl. chaos to 75%.
+
+### Offence vs the meta Flicker Invoker
+
+Charges: F=8, P=7, One with the Storm makes Flicker count 8; Heightened Charges on Flicker.
+- Flicker strikes per use: 1 + 2 x 1.2 x 8 = 20.2 (meta with same charges: 17 without Heightened).
+- Echoed use: 20.2 x 6.8 = ~137 strike-equivalents = x6.8 burst over the same build's normal use.
+- Sustained: one echoed use per ~9.5 s (12.8 s with ~35% increased Cooldown Recovery Rate). Each cycle also pays the
+  0.8 s cast and two swaps (~1.3 s, ~13% of the cycle; swap time is inference). With 4 Flicker uses per cycle:
+  (3 + 6.8) / 4 x 0.87 = ~x2.1 sustained over the meta build, x6.8 for the burst that kills rares and boss phases.
+
+### Defence vs the meta Flicker Invoker
+
+Kept: Protect me from Harm, evasion/ES hybrid, Atziri's Disdain, Ghost Dance, capped resistances, Freeze via
+Blizzard + Herald of Ice (a frozen boss deals no damage). Added: Lingering Illusion decoys on every dodge roll.
+Lost or new risk:
+- Serpent's Egg takes the amulet slot (resistance/attribute budget moves to other slots).
+- A ~1.3 s window every cycle (Echoing cast + swaps) where the player is not teleporting; inference: dodge-roll
+  during swap if the game allows it.
+- Teleporting into packs is the meta build's own risk, unchanged; the meta guide notes it "can be overwhelmed in
+  high-level maps".
+Net: same defence tier as the meta build, minus one amulet slot and a short cast window.
+
+### Verdict under the owner's assumption
+
+Meta competitive: yes on paper. It is the meta Flicker Invoker with x6.8 burst and ~x2.1 sustained damage at about
+the same defence. Remaining gates: test 1 (Empower survives the swap to a quarterstaff) and the charge income tests
+(Frenzy 8 per ~9.5 s and Power 7 per ~2.5 s without Resonance). If Empower does not survive the swap, no version of
+this build exists.
