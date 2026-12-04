@@ -106,6 +106,25 @@ generic Strike holds more Blood Loss (6.5k at tau 4) but loses Worldcutter's per
 Worldcutter host wins once the plan's other multipliers are counted. Untested option: a fast non-consuming builder
 between Worldcutter casts raises Blood Loss toward r x L x tau, at the cost of Worldcutter uptime.
 
+### Two Hiltless on Worldcutter (owner 2026-12-04, cmsg_01RxGYnd78N9kMbbAJ5pWDhU4Z2nFb4sAnfQpBKjMYKMco)
+
+With Worldcutter as the host the leech cap does not bind (0.55 uses/s x 16% = 8.8% of life/s < 20%), so the second copy
+is not cancelled the way it is on a fast Strike: Blood Loss doubles and added damage per Blood Loss doubles (x4 on the
+added part).
+
+| case | one Hiltless vs rare WC | two Hiltless vs rare WC | gain | min / avg life (two) |
+|---|---|---|---|---|
+| reset on consume | x1.5 | x4.8 | x3.1 | 84% / 95% |
+| tau 4 s | x3.1 | x11.1 | x3.5 | 84% / 95% |
+| no decay, 60 s | x18 | x72 | x3.9 | 84% / 95% |
+
+Catch: a 16% use can never be repaid by its own leech instance (10% of life cap), so sustain rests on Echo's 12
+afterimage leech instances per cycle. With 0 afterimages the build falls to 0.15 uses/s with life at the 30% floor. So
+Frenzy supply for A = 12 (the plan's binding gap) becomes a survival requirement, not just damage. Shade hits that leech
+would ease it (not modelled). Assumed, not checked: both copies' added-damage and self-damage lines stack (global, not
+"with this weapon"); Worldcutter is usable while dual wielding two 2H swords; Giant's Blood unchanged at 1.0 (its
+attribute penalty is not modelled).
+
 ## Defence cost
 
 With Vaal Pact and 8% per attack, life averages 82% and dips to 53% in the best case, with no flasks and no

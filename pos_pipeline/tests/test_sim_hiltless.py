@@ -41,3 +41,9 @@ def test_worldcutter_host_keeps_life_high_and_beats_rare_at_tau_4():
     r = H.run(w)
     assert r["min_life"] > 0.85
     assert 2.5 < ratio(w) < 4.0
+
+
+def test_two_hiltless_pay_off_on_slow_worldcutter_but_need_afterimage_leech():
+    w = H.World(inc_as=-0.66, skill_pct=2060.0)
+    assert H.run(replace(w, copies=2))["sword_units"] > 3 * H.run(w)["sword_units"]
+    assert H.run(replace(w, copies=2, afterimages=0))["uses_s"] < 0.3
