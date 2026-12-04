@@ -163,3 +163,58 @@ def report() -> str:
 if __name__ == "__main__":
     print(f"copies per empowered use: {copies():.1f}\n")
     print(report())
+    print()
+    print(supports_report())
+
+
+# --- Supports (owner 2026-12-04: "with supports also", "include those being added in 1.0") -----------------------
+# poe2db text, fetched 2026-12-04. Multipliers apply to the stated scope only.
+OLROTH_EXTRA_USES = 2       # Olroth's Conviction (Lineage, 0.5): "Supported Skills Empower 2 additional Skill uses"
+PREMEDITATION = 1.15        # "Skills Empowered by Supported Skills deal 15% more Damage" (on Echoing)
+OVERCHANNEL = 1.15          # 1.0: channel 1.5 s -> 15% more (Worldcutter's channel is 1.78 s)
+CULMINATION_II = 1.40       # 4% more per Combo, max 10, built by other melee Strikes within 6 s
+COMBO_FINISHER_II = 1.40    # 40% more, needs 5 Combo per use
+
+
+def worldcutter_with_supports(olroth: bool = True, premed: bool = True, overchannel: bool = True,
+                              culmination_on_echo: bool = True) -> dict[str, float]:
+    """Sustained and burst for Worldcutter with Echoing supports. Culmination is charged only for echoed uses
+    (10 Combo from ~10 other melee hits before each echo); other uses don't pay the Combo."""
+    wc = next(s for s in strikes() if s.name == "Worldcutter")
+    u, ut = _unit(wc), use_time(wc)
+    allm = OVERCHANNEL if overchannel else 1.0
+    echo_m = allm * (PREMEDITATION if premed else 1.0) * (CULMINATION_II if culmination_on_echo else 1.0)
+    uses = 1 + (OLROTH_EXTRA_USES if olroth else 0)
+    per = (wc.copied + wc.shade_only) * (1 + 0.5 * SHADES) / ut * u * allm
+    echo = 0.5 * AFTERIMAGES * wc.copied / ECHO_CD * u * uses * echo_m
+    # each echoed use also carries the base use's Culmination/Premeditation bonus
+    base_bonus = (wc.copied + wc.shade_only) * (1 + 0.5 * SHADES) * u * allm * (echo_m / allm - 1) * uses / ECHO_CD
+    burst_one = burst(wc) * echo_m
+    return {"sustained": per + echo + base_bonus, "burst_one": burst_one, "burst_window": burst_one * uses}
+
+
+def shadow_assault_crescendo_gain(crescendo: bool = True) -> float:
+    """Outside Eclipse (no Ambush): a 3-hit combo ends in one Final Strike; Crescendo lets the Final Strike run twice,
+    so 4 hits give 2 Final Strikes (dashes x1.5 per hit), capped by the Shade dash rate (sim_shadow_assault)."""
+    from . import sim_shadow_assault as SA
+    finals = SA.SA_STRIKES * ((2 / 4) if crescendo else (1 / 3))
+    return SA.SA_PCT * SA.SA_STRIKES + SA.W().shades_dagger * SA.DASH_PCT * min(finals, SA.DASH_RATE)
+
+
+def supports_report() -> str:
+    b = worldcutter_with_supports(False, False, False, False)
+    rows = [("none", b),
+            ("Overchannel (1.0)", worldcutter_with_supports(False, False, True, False)),
+            ("+ Premeditation on Echoing", worldcutter_with_supports(False, True, True, False)),
+            ("+ Culmination II before each echo", worldcutter_with_supports(False, True, True, True)),
+            ("+ Olroth's Conviction on Echoing (3 empowered uses)", worldcutter_with_supports(True, True, True, True)),
+            ("Olroth's Conviction alone", worldcutter_with_supports(True, False, False, False))]
+    out = ["| Worldcutter supports | sustained /s | x | one echoed use | empowered window (per cast) |",
+           "|---|---|---|---|---|"]
+    for n, r in rows:
+        out.append(f"| {n} | {r['sustained']:,.0f} | {r['sustained'] / b['sustained']:.2f} | {r['burst_one']:,.0f} | "
+                   f"{r['burst_window']:,.0f} |")
+    s0, s1 = shadow_assault_crescendo_gain(False), shadow_assault_crescendo_gain(True)
+    out += ["", f"Shadow Assault outside Eclipse, % per second: {s0:,.0f} without Crescendo, {s1:,.0f} with "
+                f"(x{s1 / s0:.2f})"]
+    return "\n".join(out)

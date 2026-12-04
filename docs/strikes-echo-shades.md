@@ -80,9 +80,64 @@ Frenzy is the limit on afterimages (docs/ascendancy-worldcutter.md). Three Strik
 Near miss: Parried makes the target take **50% more attack damage for 2 s**. An echoed Worldcutter can't land inside
 that window, because the swap back to the 2H (0.5 s) plus a 1.78 s channel is longer than 2 s.
 
+## Supports (existing and new in 1.0)
+
+Owner follow-ups: "With supports also" and "Include those being added in 1.0". Text is from poe2db (2026-12-04). The
+model is in `supports_report()` in the same sim.
+
+**Supports on Echoing Strikes (they act on the empowered use, copies included):**
+- **Olroth's Conviction** (Lineage, 0.5): "Supported Skills Empower 2 additional Skill uses". One cast with one Frenzy
+  spend gives **3 empowered Strikes**. Its allowed type is "skills that Empower a specific number of other skills".
+  Barrage, which also spends Frenzy to empower the next attack, is on its supported list. Echoing (1.0) isn't listed
+  yet, but it fits the same type. It also adds 100% of the mana cost as a Runic Ward cost, so a Runic Ward source
+  (amulet, flask or staff mod) is needed. **This is the largest support effect found.**
+- **Premeditation**: empowered skills deal 15% more damage.
+- Murderous Intent (empowered skills Cull), Infernal Empowerment (1.0: empowered melee attacks Combust on kill),
+  Unerring Power, Volatile Power: mapping or utility only.
+
+**Supports on Worldcutter:**
+- **Overchannel (1.0)**: after 1.5 s of channelling, 15% more damage. Worldcutter channels 1.78 s, so every use qualifies.
+- **Culmination II**: 4% more per Combo, 10 max, so up to 40% more. Combo comes from other melee Strikes landing in
+  the 6 s before. Used only before the echo: about 10 quick hits (Perforate's stabs and drill) and then the echoed
+  Worldcutter. Combo Finisher II is the same 40%, but every use needs 5 Combo.
+- Ancestral Call can't support channelled skills. An Ancestral Boost only adds 2 extra targets on a Strike, so it does
+  nothing on a boss.
+
+| Worldcutter supports | Sustained /s | x | One echoed use | Empowered window per cast |
+|---|---|---|---|---|
+| none | 37,686 | 1.00 | 134,661 | 134,661 |
+| Overchannel (1.0) | 43,339 | 1.15 | 154,860 | 154,860 |
+| + Premeditation on Echoing | 45,154 | 1.20 | 178,090 | 178,090 |
+| + Culmination II before each echo | 50,719 | 1.35 | 249,325 | 249,325 |
+| **+ Olroth's Conviction (3 empowered uses)** | **79,584** | **2.11** | 249,325 | **747,976** |
+| Olroth's Conviction alone | 49,951 | 1.33 | 134,661 | 403,984 |
+
+With Olroth's Conviction, Culmination on all three uses is an upper bound. That would need about 10 other melee hits
+before each of the three Worldcutters, inside the 10 s Empower window, and it may not fit.
+
+**Shadow Assault: Crescendo I/II.** "Final Strike ... can be performed twice in succession." Outside Eclipse a 3-hit
+combo ends in one Final Strike. With Crescendo, 4 hits give 2 Final Strikes, so Shade dashes per hit rise 1.5x. That
+is still under the Shade dash-rate cap. Shadow Assault rises from 2,482 to 3,499 %/s (**x1.41**), and the extra dash
+hits feed Grim Bargain, so the Glory battery refills faster as well. Under Eclipse an Ambush already does the Final
+Strike immediately. Ancestral Crescendo (an Ancestrally Boosted Final Strike) only adds targets.
+
+**Other 1.0 supports worth knowing:**
+- **Volatile Shades**: 125% explosion on each Shade's death (docs/afterimages-x-shades.md lead).
+- **Glorious Carnage**: Glory skills gain 1 Glory per kill, which helps Eclipse uptime while mapping.
+- **Abundant Remnants**: 25% chance for an extra Remnant, so more Darkness from Blade of Night.
+- **Impaling Blade II**: a 343% sword on a 5 s cooldown when a Strike hits. It's capped by the cooldown, so copies
+  don't add.
+- **Open Wound II**: 15% increased physical damage taken while the target bleeds from the supported skill. Helps if
+  Worldcutter runs in Blood Stance.
+- Elemental Penetration (30%), Sandstorm (+40% lightning on Sand Disks), Eroding Sands, Shattering Parry, Galvanising
+  Blades, Gouge, Living Lightning, Fan the Flames: side pieces.
+
 ## Recommendation
 
 - Keep **echoed Worldcutter** as the boss hit. Nothing on the list beats it per use.
+- Supports: **Olroth's Conviction + Premeditation on Echoing, Overchannel + Culmination II on Worldcutter**: about
+  x2.1 sustained and three echoed Worldcutters per cast. Olroth's is a Lineage drop, so price and availability decide it.
+  Crescendo on Shadow Assault if it stays as the Glory battery.
 - Second weapon set: **spear + buckler for Parry → Disengage Frenzy**, if a Parry every few seconds is realistic on
   bosses. It is the only Strike-side fix for the Frenzy limit, and it unlocks cooldown-recovery stacking.
 - Same-weapon filler: **Perforate**, if the drill lands about 6 hits. Otherwise Charged Slash (clear + Shock).
@@ -95,3 +150,5 @@ that window, because the swap back to the 2H (0.5 s) plus a 1.78 s channel is lo
 4. Stacking payoffs: Shred fragments from afterimages on a Frozen dummy; Shattering Palm explosion count with 2
    afterimages (3 = stack, 1 = one debuff).
 5. Bloodied Blade: does the gore explosion consume Parried? (text says no)
+6. Olroth's Conviction on Echoing Strikes: does it socket, and do all 3 empowered uses get the full afterimage count?
+7. Culmination: do afterimage or Shade hits of another Strike build Combo?

@@ -24,3 +24,16 @@ def test_capped_payoff_does_not_scale_with_afterimages():
 def test_stacking_payoff_scales_with_afterimages():
     st = _get("Shred, Frozen target")
     assert S.burst(st, a=14) > 1.5 * S.burst(st, a=6)
+
+
+def test_olroth_triples_empowered_window():
+    r = S.worldcutter_with_supports(True, False, False, False)
+    assert abs(r["burst_window"] / r["burst_one"] - 3) < 1e-9
+
+
+def test_supports_raise_sustained():
+    assert S.worldcutter_with_supports()["sustained"] > S.worldcutter_with_supports(False, False, False, False)["sustained"]
+
+
+def test_crescendo_raises_shadow_assault():
+    assert S.shadow_assault_crescendo_gain(True) > S.shadow_assault_crescendo_gain(False)
