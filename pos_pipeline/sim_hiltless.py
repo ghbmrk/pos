@@ -42,7 +42,10 @@ REF_WORLDCUTTER_NO_SHADES = 11_300 / 3.5     # %/s sword units: Deadeye additive
 
 @dataclass(frozen=True)
 class World:
-    mode: str = "tau"              # "reset": consuming clears Blood Loss; "tau": decays; "none": never decays
+    mode: str = "tau"              # "reset": consuming clears Blood Loss; "tau": decays; "none": never decays;
+                                   # bleed-like (owner 2026-12-04): "window": each payment lasts `duration` s then drops off;
+                                   # "refresh": the total holds while paying, cleared `duration` s after the last payment
+    duration: float = 5.0          # s, bleed-like modes (PoB-PoE2 Data/Misc.lua BaseBleedingDuration = 5)
     tau: float = 4.0               # s, exponential time constant for mode "tau"
     bank: bool = False             # reset only: fast non-consuming builder, one Echo-empowered consumer per cycle
     images_read_bl: bool = True    # reset only: afterimages see the Blood Loss the main hit consumed
@@ -67,6 +70,8 @@ def run(w: World) -> dict:
     L = w.life
     life, bl, t = L, 0.0, 0.0
     leech: list[float] = []        # remaining amount per instance
+    payments: list[tuple[float, float]] = []   # (time, amount), "window" mode
+    last_pay = -1e9
     next_attack, echo_ready, empowered, casting_until = 0.0, 0.0, False, -1.0
     dmg = uses = 0.0
     min_life, life_area, peak_hit, bl_peak = L, 0.0, 0.0, 0.0
@@ -83,6 +88,8 @@ def run(w: World) -> dict:
             if hiltless:
                 life -= COST * w.copies * L
                 bl += COST * w.copies * L
+                payments.append((t, COST * w.copies * L))
+                last_pay = t
             main = hit(bl, 1.0, consumer)
             images = 0.0
             if empowered and consumer:
@@ -111,6 +118,12 @@ def run(w: World) -> dict:
             life = min(L, life + got)
             if w.mode == "tau":
                 bl *= 1 - DT / w.tau
+            elif w.mode == "window":
+                while payments and payments[0][0] <= t - w.duration:
+                    bl -= payments.pop(0)[1]
+                bl = max(bl, 0.0)
+            elif w.mode == "refresh" and t - last_pay >= w.duration:
+                bl = 0.0
             bl_peak = max(bl_peak, bl)
             min_life = min(min_life, life)
         life_area += life * DT
