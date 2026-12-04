@@ -35,7 +35,11 @@ PER_100 = {"good gear (4.4k per 100%)": 4_440, "mirror tier (20k per 100%)": 20_
 
 WC = dict(inc_as=-0.66, skill_pct=2060.0, copies=2)
 MODES = {"reset on consume": dict(mode="reset"), "decay tau 4 s": dict(mode="tau"),
-         "no decay, 60 s average": dict(mode="none")}
+         "no decay, 60 s average": dict(mode="none"),
+         # owner 2026-12-04: "Assume it works like bleeding but on player" (5 s base bleed duration)
+         "bleed-like, each payment lasts 5 s": dict(mode="window"),
+         "bleed-like, refreshed total, 20 s phase": dict(mode="refresh", fight=20.0),
+         "bleed-like, refreshed total, 60 s": dict(mode="refresh")}
 
 
 def life_budget(level: int = 95, strength: int = 250, gear_flat: int = 1_030, atziri: int = 150,

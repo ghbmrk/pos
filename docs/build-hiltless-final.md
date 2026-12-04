@@ -135,6 +135,24 @@ Reading: the build's offence is a bet on one game rule. With persistent Blood Lo
 owner's sense (damage grows with fight length and life, linearly, without a cap found in the data). With reset on
 consume it is a 10M-class build that pays 16% life per swing for it, which the meta does not need to beat.
 
+### Owner assumption: Blood Loss works like Bleeding, on the player
+
+Owner 2026-12-04 (cmsg_01RxGYnd78N9kMbbAJ5pWDhU43dxo4abHmsZHC48VcitpU): "Assume it works like bleeding but on player".
+Base bleed duration is 5 s (PoB-PoE2 `Data/Misc.lua` BaseBleedingDuration). Two readings, both with no reset on
+consume (the consumer consumes Blood-Soaked, not Blood Loss):
+
+| reading | 5,000 life | 6,500 life | DPS at 6,500, mirror | vs 20M |
+|---|---|---|---|---|
+| each payment lasts 5 s, then drops off | x7.9 | x10.1 | 26M | x1.3 |
+| total holds while paying, cleared 5 s after the last payment (20 s phase) | x14.7 | x18.9 | 48M | x2.4 |
+| same, 60 s fight | x45 | x58 | 148M | x7.4 |
+
+The first reading behaves like tau 5 s (Blood Loss held = payments in the last 5 s, about 0.44 x life). The second is
+how enemy Blood Loss reads ("accumulated" while bleeding): Worldcutter pays every ~1.8 s, so the 5 s timer never runs
+out in a fight and it behaves like no decay, resetting only in untargetable windows of 5 s or more. If PoE2's "only
+the strongest Bleed applies" rule carried over to the player, Blood Loss would hold one payment: the reset row
+(x3-4). Under this assumption the build is meta par (first reading) to well above meta (second).
+
 ## Defence vs the meta
 
 | layer | state | note |
