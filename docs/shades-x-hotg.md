@@ -98,6 +98,24 @@ Ambush. Every Glory-paid use in this loop gets the Shades.
   increased Skill Effect Duration keeps Shades longer but also lengthens the idle wait, so scale it locally.
 - Defence bonus: in Stealth, enemies lose track of you (most Uniques lash out blindly), on top of the decoys.
 
+### Shroud attack on the dagger swap set (owner, cmsg_01RxGYnd78N9kMbbAJ5pWDhUY2ZUoz7L51qdYgonkGB4pQ)
+
+Source (poe2db): Shroud (Attack, needs Dagger, 7 s cd, 81 mana): dash, **enter Stealth**, Trigger a Shade at your
+previous location (97% of your life); "can be used while using other Skills to interrupt them"; kills reset the
+cooldown while not in Stealth. Cooldowns don't recover in Stealth.
+
+- Instant Stealth: one Ambush every 7 s with no idle wait, on top of the idle loop. Boss rate: idle loop 0.24-0.30/s
+  becomes about 0.30-0.36/s (one wait in each 7 s skipped), so outside Eclipse **x3.6-4.4** (was x2.9-3.7). Maps: kill
+  resets make it near every pack.
+- Shade supply: +1 Shade per 7 s with high life, which covers about half the 6 s-duration upkeep for 3 Shades; the
+  rest from the other dagger-set Shade skill between hammers.
+- Self-interrupt (refines brake-break 1): Shroud is a built-in way to interrupt HotG, and interrupted HotG keeps its
+  Glory (0.2.0e). It only pays if the hammer is already summoned when the interrupt lands. Most likely reading: the
+  hammer and the Glory spend happen on the same frame, so the cancel either loses the hammer or keeps the spend.
+  p about 0.1, now with a concrete trigger once per 7 s (x2 that use's Glory efficiency if it holds).
+- Cost: the auto weapon swap per Shroud (~0.25 s) and Stealth pausing the 7 s cooldown, so the real cadence is
+  7 s + time spent in Stealth.
+
 ## Opener (no boss setup)
 
 Pre-fight, self only: bank HotG 50 and Eclipse 100 (Glory keeps for 15 s after last gain), make 3 Shades on the
@@ -132,7 +150,7 @@ last Glory gain, else Glory decays at 2/s.
 - Facts: Shades multiply damage per Glory paid (same Skill use); Glory gain is blocked while a hammer is up; with
   the not-consume and retain mods, non-stun Glory (Quipolatl's Thesis, Zerphi life spend) is enough.
 - Recommendation: Shades x HotG is a **strong opener** (about 20 HotG-equivalents in ~4 s, no boss setup) with
-  **sustained x3-5**: x2.9-3.7 from the idle-Stealth loop alone, about x4.5 with 30% Eclipse uptime. Buckets multiply
+  **sustained x3.5-5**: x3.6-4.4 from idle Stealth plus Shroud alone, about x5 with 30% Eclipse uptime. Buckets multiply
   (Shades x Ambush x Zerphi on one hit) but nothing compounds; it does not clear the owner's "huge compounding" bar
   unless brake-break 1 or 3 holds. Not worth a full build now; re-check the not-consume sources and Darkness refill
   at repin.
