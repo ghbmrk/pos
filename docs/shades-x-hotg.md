@@ -154,3 +154,34 @@ last Glory gain, else Glory decays at 2/s.
   (Shades x Ambush x Zerphi on one hit) but nothing compounds; it does not clear the owner's "huge compounding" bar
   unless brake-break 1 or 3 holds. Not worth a full build now; re-check the not-consume sources and Darkness refill
   at repin.
+
+## Bottleneck ladder (owner, cmsg_01RxGYnd78N9kMbbAJ5pWDhUGowQCGLypLUG3gePdauYU2)
+
+Method: fix whichever constraint binds, recompute, repeat. Boss, sustained, vs plain HotG at 0.4 uses/s on the same
+Glory economy. Cycle T = max(attack a + Stealth idle t_s [+ Mark cast 0.3 s], hammer block h + Glory cost / income).
+Source: Compressed Duration II = 35% less Skill Effect Duration on the supported skill (poe2db), so it is applied
+locally and never touches Shade duration.
+
+| Step | Binding before the fix | Fix | T (s) | Per use | vs plain |
+|---|---|---|---|---|---|
+| S0 | Glory (h 2.5 s + 4.2 / 1.5 per s) | start: passive Glorious Anticipation only | 5.30 | 3.25 | x1.5 |
+| S1 | hammer block | Compressed Duration II on HotG: h 2.5 -> 1.63 s | 4.43 | 3.25 | x1.8 |
+| S2 | Glory income | Zerphi on HotG + a life-cost Mark cast in Stealth (Marks don't break Stealth): ~15 Glory lump per cycle covers 10.5 expected cost | 4.50 | 4.88 | x2.7 |
+| S3 | Stealth idle 3 s | Compressed Duration II on the Shroud buff: 1.95 s; Shroud attack every 7 s | 3.00 | 4.88 | x4.1 |
+| S4 | attack time 1.2 s | attack speed to 0.8 s | 2.65 | 4.88 | x4.6 |
+| S5 | Shade upkeep (below) | Eclipse as a Shade bank | - | - | - |
+| S6 | Shade limit L | raise L (owner: increasable) | - | 1 + 0.5L | linear |
+
+Inside Eclipse (every use an Ambush, max Darkness 30, not-consume chains usable): Glory binds, T = (2.86 x 0.8 +
+1.63 + 0.3) / 2.86 = 1.47 s per use, per use 7.1, **x12 at L=3, x17 at L=5, x24 at L=8**.
+Outside Eclipse at S4: x4.6 / x6.4 / x9.2 at L = 3 / 5 / 8, **if** L Shades are kept alive.
+
+S5, Shade upkeep outside Eclipse: Shades last 6 s; keeping L alive needs L/6 creations per second. Boss sources: Shroud
+attack 1 per 7 s; Scapegoat (being Hit, 3 s cd) and dagger-set Shade skills both reset the Stealth idle timer. Kept
+alive without Eclipse: about 1-2, so outside numbers fall to about x3.2 at any L. Fixes, in order: more duration on
+the Shade-making skill only (needs about L x 7 s for Shroud alone: 21 s at L=3); then treat Eclipse as the bank,
+since paused Shades persist until killed. The final wall is therefore **Eclipse uptime = Darkness income and pool**,
+then L.
+
+Still no gain > 1 loop on bosses: every fix shortens a fixed delay or raises a linear cap. The closest thing to
+compounding is the Eclipse bank: Shades made during one window stay, so the next window starts at L.
