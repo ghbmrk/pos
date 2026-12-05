@@ -74,6 +74,48 @@ s refill) = about 0.4 uses/s, near half the attack-speed limit. Less Duration on
 Sustained multiplier vs plain HotG = Zerphi x [u x 2.5 x Ambush + (1-u)] = 1.5 x [1 + u x (4.75 - 1)] at D=30.
 u = 0.3: x3.2; u = 0.5: x4.3; u = 1: x7.1.
 
+### Stealth without Eclipse (owner, cmsg_01RxGYnd78N9kMbbAJ5pWDhU7Z6bT6KoZUd9gfLgGLapdd)
+
+Source (poe2db): the persistent **Shroud buff** (25 Spirit, no weapon): "Gain Stealth after not using Skills or being
+Hit for a short time"; base skill effect duration 3 s (read: the idle wait). Hit damage you deal or take breaks
+Stealth. Conceal on it: +10 Darkness per Stealth entry.
+
+Why it fits HotG: the Glory economy already forces a pause after each hammer (2.5 s no-gain window), so the idle wait
+mostly overlaps time HotG could not use well anyway. Loop: Ambush HotG (1.2 s) -> hammer lands, Stealth breaks -> idle
+3 s (2.1 s with Less Duration socketed in the Shroud buff only, so Shade duration is untouched) -> Stealth -> next
+Ambush. Every Glory-paid use in this loop gets the Shades.
+
+- Rate: 1 / (1.2 + 3) = 0.24 to 1 / (1.2 + 2.1) = 0.30 Ambushed uses/s. Glory need of 1 use per 3.3-4.2 s is met by
+  the non-stun income above; not-consume procs are saved, not chained (a chained use is not an Ambush).
+- Per use: 2.5 (Shades) x 1.3 (Ambush on ~10 Darkness from Conceal per entry, read: a normal Ambush spends current
+  Darkness) x 1.5 (Zerphi) = x4.9.
+- Plain HotG baseline on the same Glory economy: about 0.4 uses/s x 1.
+- Outside Eclipse: 0.24-0.30 x 4.9 = 1.2-1.5 vs 0.4, so **x2.9-3.7** (was x1.5).
+- Blended with Eclipse windows (0.4/s x 7.1 inside): u = 0.3: **x4.5**; u = 0.5: x5.2; u = 0 (no Eclipse at all):
+  x2.9-3.7.
+- New gate: Shade supply outside Eclipse. Shades last 6 s; the loop needs about 3 alive. Scapegoat triggers on being
+  Hit, which also resets the idle timer, so the dagger swap set (Shade skills) refills them between hammers. Global
+  increased Skill Effect Duration keeps Shades longer but also lengthens the idle wait, so scale it locally.
+- Defence bonus: in Stealth, enemies lose track of you (most Uniques lash out blindly), on top of the decoys.
+
+### Shroud attack on the dagger swap set (owner, cmsg_01RxGYnd78N9kMbbAJ5pWDhUY2ZUoz7L51qdYgonkGB4pQ)
+
+Source (poe2db): Shroud (Attack, needs Dagger, 7 s cd, 81 mana): dash, **enter Stealth**, Trigger a Shade at your
+previous location (97% of your life); "can be used while using other Skills to interrupt them"; kills reset the
+cooldown while not in Stealth. Cooldowns don't recover in Stealth.
+
+- Instant Stealth: one Ambush every 7 s with no idle wait, on top of the idle loop. Boss rate: idle loop 0.24-0.30/s
+  becomes about 0.30-0.36/s (one wait in each 7 s skipped), so outside Eclipse **x3.6-4.4** (was x2.9-3.7). Maps: kill
+  resets make it near every pack.
+- Shade supply: +1 Shade per 7 s with high life, which covers about half the 6 s-duration upkeep for 3 Shades; the
+  rest from the other dagger-set Shade skill between hammers.
+- Self-interrupt (refines brake-break 1): Shroud is a built-in way to interrupt HotG, and interrupted HotG keeps its
+  Glory (0.2.0e). It only pays if the hammer is already summoned when the interrupt lands. Most likely reading: the
+  hammer and the Glory spend happen on the same frame, so the cancel either loses the hammer or keeps the spend.
+  p about 0.1, now with a concrete trigger once per 7 s (x2 that use's Glory efficiency if it holds).
+- Cost: the auto weapon swap per Shroud (~0.25 s) and Stealth pausing the 7 s cooldown, so the real cadence is
+  7 s + time spent in Stealth.
+
 ## Opener (no boss setup)
 
 Pre-fight, self only: bank HotG 50 and Eclipse 100 (Glory keeps for 15 s after last gain), make 3 Shades on the
@@ -108,7 +150,7 @@ last Glory gain, else Glory decays at 2/s.
 - Facts: Shades multiply damage per Glory paid (same Skill use); Glory gain is blocked while a hammer is up; with
   the not-consume and retain mods, non-stun Glory (Quipolatl's Thesis, Zerphi life spend) is enough.
 - Recommendation: Shades x HotG is a **strong opener** (about 20 HotG-equivalents in ~4 s, no boss setup) with
-  **sustained x3-4** that rests on Eclipse uptime, i.e. on the unpublished Darkness refill rate. Buckets multiply
+  **sustained x3.5-5**: x3.6-4.4 from idle Stealth plus Shroud alone, about x5 with 30% Eclipse uptime. Buckets multiply
   (Shades x Ambush x Zerphi on one hit) but nothing compounds; it does not clear the owner's "huge compounding" bar
   unless brake-break 1 or 3 holds. Not worth a full build now; re-check the not-consume sources and Darkness refill
   at repin.
