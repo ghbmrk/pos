@@ -222,3 +222,96 @@ Meta competitive: yes on paper. It is the meta Flicker Invoker with x6.8 burst a
 the same defence. Remaining gates: test 1 (Empower survives the swap to a quarterstaff) and the charge income tests
 (Frenzy 8 per ~9.5 s and Power 7 per ~2.5 s without Resonance). If Empower does not survive the swap, no version of
 this build exists.
+
+## In practice: Deadeye version (owner 2026-12-04)
+
+Owner inputs this round: Deadeye with defence from tree and gear; Called Shots + Sniper's Mark instead of Tailwind;
+crit chance removed from the tree at 1.0 (crit damage stays); Blood Rage for Frenzy. Afterimages assumed perfect
+copies. Model: `pos_pipeline/sim_flicker_echo.py` (expected-value time-step; assumptions listed in its header).
+
+### Sourced additions (poe2db, 2026-12-04)
+
+- Called Shots (Deadeye): applies the socketed Mark to a nearby unmarked enemy every 5 s; consumed Marks are
+  re-applied to another enemy within 3 m, at most once every few seconds.
+- Sniper's Mark: 6 s cooldown, limit 1; next Critical Hit consumes it, deals extra damage (38-77% increased crit damage
+  bonus) and grants a Frenzy Charge. Quality: marked enemy deals up to 10% less damage.
+- Blood Rage (1.0): 8.7 s cooldown, costs 19 Life, consumes all Rage, 5% Surpassing chance per Rage to gain a Frenzy
+  Charge (150% at 30 Rage). Requires 51 Str, 51 Dex.
+- Charge Profusion II: 30% chance for an additional Charge, 15% for an additional random-type Charge.
+- Lingering Illusion: dodge roll leaves a copy; if an enemy destroys it, it drops a Remnant granting a Power Charge
+  (28-76% chance of an extra Remnant).
+
+### Key finding: a full Flicker use is long
+
+Flicker's first strike runs at 50% of base attack speed; extra strikes at 285% more. With a staff at ~1.96 attacks/s
+(assumed), a full use (1 + 2.4 x 8 = 20 strikes) takes ~6 s. So a ~9.5 s Echoing cycle holds only one or two full uses,
+and the echoed one carries ~90-99% of the damage. This makes Echoing worth more than the earlier x2.1 sustained
+estimate (which assumed 4 uses per cycle).
+
+### Sim results (120 s fight, strike-equivalents per second)
+
+| Case | x same build without Echoing | Echo share | Downtime |
+|---|---|---|---|
+| Boss, greedy Flicker | x3.3 | 91% | 12% |
+| Boss, hold Power for the echoed use | x4.0 | 99% | 17% |
+| Boss, hold, Blood Rage first instead of last | x4.1 | 99% | 17% |
+| Boss, hold, 0.6 s weapon swap | x4.0 | 100% | 25% |
+| Boss, hold, boss destroys only 20% of illusions | x2.4 | 100% | 12% |
+| Map | x3.8 | 91% | 12% |
+
+Readings:
+- Holding Power for the echoed use beats spending it (x4.0 vs x3.3) on bosses.
+- Blood Rage order hardly matters on bosses: while waiting for Power, filler hits refill Rage before the echoed use.
+  Cast it whenever it is up and Frenzy is below max; "last" only matters in fast map cycles.
+- Swap speed changes risk, not damage.
+- Power income is the lever: if bosses ignore the illusions, damage falls to x2.4. Second Power source worth buying.
+
+### Setup
+
+- Weapon set 1 (any cheap sword): Echoing Strikes + Heightened Charges + Perpetual Charge. Bind to set 1 so pressing it
+  swaps automatically (inference: PoE2 weapon-set skill binding).
+- Weapon set 2 (best rare physical quarterstaff): Flicker Strike + Heightened Charges + Perpetual Charge + Close Combat
+  + physical damage supports. Filler: a cheap quarterstaff attack (no Power use) for holding charges.
+- No weapon requirement: Blood Rage (+ Charge Profusion II), Called Shots with Sniper's Mark (+ Charge Profusion II).
+- Spirit: Lingering Illusion (main Power source), Ghost Dance, Herald of Ice if Spirit allows. Combat Frenzy dropped
+  (Blood Rage + Mark cover Frenzy, ~12 per cycle vs 8 needed).
+- Gear: Serpent's Egg (core for Power), Powertread boots (+1 Power), evasion/ES body, Atziri's Disdain, chaos res,
+  a Rage-on-melee-hit source (needed for Blood Rage; source on the 1.0 tree not yet located).
+- Tree: Fervour, Overflowing Power, One with the Storm, Thirst for Power, Lust for Power, crit damage notables,
+  Cooldown Recovery (~35%), evasion/deflection/ES and life. Ranger pathing to staff and Power nodes unverified.
+- Ascendancy order (recommendation): Called Shots (Frenzy engine), Thrilling Chase, Avidity, Bullseye.
+
+### Boss rotation
+
+1. Opening: Blood Rage (banks Frenzy at fight start), Echoing (sword), swap, Flicker with full Power.
+2. Loop (~9.5 s): dodge-roll toward the boss for illusions while filler-attacking; Called Shots marks every ~5-6 s.
+   When Echoing is ready and Power is full: Echoing, swap, Flicker. Blood Rage whenever ready and Frenzy is not full.
+3. Phase gates: hold Echoing until the boss is targetable; the 10 s Empower window allows a dodge before the Flicker.
+4. Danger: the ~1.6 s Echoing + swap window and the ~6 s Flicker sequence in melee range. Dodge-roll cancels the
+   sequence (untested whether it keeps the Empower).
+
+### Map rotation
+
+- Frenzy stays full (Marks chain through packs). Use Echoing on every rare or dense pack as it comes up; spam Flicker
+  otherwise. Swap and cast between packs.
+
+### Levelling (inference)
+
+- Flicker is Tier 13 (level 52); Echoing Tier 9. Level with quarterstaff skills, add Echoing + a sword at ~52 when both
+  are available. Called Shots/Thrilling Chase come with the 2nd/3rd ascension.
+
+### Fallbacks
+
+- Empower does not survive the swap: the pairing is dead; play plain Flicker Deadeye/Invoker.
+- Afterimages copy only one strike: ~x1.3; drop Echoing and the sword set.
+- Illusions rarely destroyed on bosses: add a second Power source (Breath of the Mountains charm, Power on Critical Hit
+  on gear) or accept ~x2.4.
+
+### In-game tests, in order
+
+1. Echoing (sword), swap, Flicker: afterimages appear?
+2. F=0, P=1 on a dummy: 9 hits = perfect copy.
+3. Lone-target repeats (forum report says yes, pre-1.0).
+4. Time a full P=7 Flicker use (model assumes ~6 s).
+5. Do bosses destroy Lingering Illusion copies (Power income)?
+6. Called Shots re-application rate vs Sniper's Mark's 6 s cooldown.
