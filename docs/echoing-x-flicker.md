@@ -315,3 +315,60 @@ Readings:
 4. Time a full P=7 Flicker use (model assumes ~6 s).
 5. Do bosses destroy Lingering Illusion copies (Power income)?
 6. Called Shots re-application rate vs Sniper's Mark's 6 s cooldown.
+
+## Cold-start version (owner 2026-12-04: "sometimes there isn't a bankable run up")
+
+Goal: full burst on a boss entered with zero Frenzy and Power, no help from the boss beyond being hittable.
+
+### Sourced pieces (poe2db, 2026-12-04)
+
+- Eternal Rage (Spirit gem, Tier 14): "you constantly regenerate Rage", 3.5-5 Rage per second (L14-L20), reserves
+  100 Spirit, 103-157 Str, must be active in both weapon sets.
+- Max Rage notables: Anger Management +15, Battle Trance +8, Unforgiving +4 (default max 30 -> 57).
+- Blood Rage: consume all Rage, 5% Surpassing chance per Rage to gain a Frenzy Charge (285% at 57 Rage).
+- Siphoning Strike (quarterstaff Strike, Tier 7): dash and Strike; if the target is Shocked, consume the Shock to
+  release a shockwave and grant a Power Charge. Its own hits never Shock.
+- Invoker: "I am the Thunder" (10% of damage as extra lightning; 25% chance on Shock to create Shocked Ground) and
+  Grace (Spirit from body armour evasion/ES).
+- Trap: Redflare Conduit ("Gain a Power Charge every second if you haven't lost Power Charges recently") also
+  "Lose all Power Charges on reaching maximum"; with Serpent's Egg it wipes at max. Avoid.
+
+### Mechanism
+
+- Frenzy from zero, instantly: Eternal Rage keeps Rage full out of combat. At engage, Blood Rage at 57 Rage =
+  2.85 Frenzy gains x Serpent's Egg (2) x Charge Profusion II (1.35) = ~7.7, i.e. ~8 Frenzy in one 0.3 s cast.
+  No boss interaction needed. (Primal Hunger would double max Rage but removes Rage's damage; not needed.)
+- Power from zero, in ~2 s: shock the boss with any non-Strike lightning hit (weapon lightning via I am the Thunder),
+  then Siphoning Strike: ~1 x 2 (Egg) x 1.35 (Profusion) x 1.25 (Thirst for Power) = ~3.4 Power each. Two
+  Shock + Siphon pairs = ~7 Power.
+- Order matters: Siphoning Strike is a Strike, so it would spend Echoing's Empower. Build Power first, then Echoing.
+
+### Cold opener (Invoker, estimate)
+
+| t (s) | Action | State |
+|---|---|---|
+| 0.0 | Blood Rage | F 8, Rage 0 |
+| 0.3-2.3 | Shock + Siphoning Strike, twice (staff set) | P ~7 |
+| 2.3-3.6 | swap, Echoing (0.8 s), swap | Empower (10 afterimages at F 8) |
+| 3.6-9.6 | Flicker with P 7 | ~20 strikes x 6.8 echo |
+
+- Burst starts ~3.6 s after engage (banked opener: ~1.3 s; previous cold estimate: 8-12 s to the first full echo).
+- Size: 20.2 x 6.8 = ~137 strike-equivalents, plus Rage regrown by then (5/s x ~3.5 s = ~17 Rage, ~+17%):
+  ~160 vs ~220 for a banked Deadeye opener and ~2 for the old cold opener.
+
+### Build changes from the in-practice version
+
+- Chassis: Invoker (Grace pays for Eternal Rage's 100 Spirit; I am the Thunder supplies Shock). Amazon keeps x1.5 vs
+  rares/uniques but needs ~100 Spirit from gear; Deadeye loses Shock and Spirit. Recommendation: Invoker.
+- Spirit: Eternal Rage 100 + Ghost Dance 30 + Herald of Thunder 30 (if Spirit allows); Lingering Illusion optional.
+- Skills: + Siphoning Strike (staff set, Charge Profusion II), + Blood Rage (Charge Profusion II), Echoing, Flicker.
+- Tree: + Anger Management, Battle Trance, Unforgiving, Strength for Eternal Rage (103 at L14, 157 at L20).
+- Gear: Serpent's Egg stays core; lightning added damage helps Shock.
+
+### Gates (tests)
+
+1. Eternal Rage keeps Rage full outside combat (text says constant; check inherent Rage loss).
+2. Blood Rage at 57 Rage gives ~8 Frenzy with Serpent's Egg + Charge Profusion II (count it).
+3. Can a pinnacle boss be Shocked by weapon lightning on the first hits? If not, Power from zero falls back to
+   Lingering Illusion (~3-5 s slower).
+4. Does Siphoning Strike consume Echoing's Empower if used after it (expected yes, so keep the order).
