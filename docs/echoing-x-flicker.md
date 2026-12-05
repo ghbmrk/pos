@@ -372,3 +372,59 @@ Goal: full burst on a boss entered with zero Frenzy and Power, no help from the 
 3. Can a pinnacle boss be Shocked by weapon lightning on the first hits? If not, Power from zero falls back to
    Lingering Illusion (~3-5 s slower).
 4. Does Siphoning Strike consume Echoing's Empower if used after it (expected yes, so keep the order).
+
+## Squire + charge sharing (owner 2026-12-05)
+
+### Sourced (poe2db, fetched 2026-12-05)
+
+- Knight (Duelist): Esteemed Mentor grants Summon Squire; Leaf the Crusade: 15% more damage when a Rare or Unique enemy
+  is in your Presence (15% less damage taken when surrounded); minor: Empowered Attacks 20% increased damage;
+  Bannerlord, Honourbound, Righteous Bastion, Glorious Entrance as before.
+- Summon Squire: reviving Companion; uses socketed Skills; "Can only use Non-Talisman Melee Martial Weapons";
+  "Can only use Melee Attacks, Warcries and Marks"; 20% more damage per different Skill used in the past 8 s.
+- Lochtonial Caress (gloves): "Share Charges with Allies in your Presence". Fists of Stone version (Martial Artist):
+  5-10% chance on Hit to grant each charge type to Allies in your Presence.
+- Project memory (owner screenshot, 2026-11-23): Squire has weapon, off-hand, helmet, body, gloves, boots; no
+  jewellery, so no Serpent's Egg on the Squire.
+
+### The unlock: the Squire's Strikes don't spend the player's Empower
+
+The cold opener's slow step was Power: Siphoning Strike is a Strike, so the player had to build Power before casting
+Echoing (~2 s). A Squire with a quarterstaff can use Siphoning Strike (a Melee Attack) while wearing Lochtonial Caress:
+- Squire gains a Power Charge per Shock consumed -> shared to the player (inference: a shared gain counts as the
+  player gaining a charge, so Serpent's Egg and Thirst for Power apply: ~1 x 1.35 Profusion x 2 x 1.25 = ~3.4).
+- Runs in parallel from t = 0, so the player goes straight to Blood Rage -> Echoing -> swap -> Flicker.
+- The Squire can also carry Sniper's Mark (a Mark): the player's crits consume it; the Frenzy goes to the Mark's
+  owner and is shared back (inference).
+
+### Cold opener with a Squire (estimate)
+
+| t (s) | Player | Squire |
+|---|---|---|
+| 0.0-0.3 | Blood Rage: ~8 Frenzy | Shock, then Siphoning Strike |
+| 0.3-1.4 | Echoing, swaps | second Siphoning Strike: Power ~7 by ~1.5-2 s |
+| ~1.5-2 | Flicker, P 7 | keeps striking (20% more per different skill) |
+
+Burst start ~1.5-2 s from zero charges (Invoker cold version ~3.6 s; banked opener ~1.3 s).
+
+### Wildcard: Caress on both actors
+
+If the player also wears Lochtonial Caress, a gain on either actor is shared to the other. If a shared gain can be
+shared again, one gain fills both pools to max instantly (and Serpent's Egg doubles each pass on the player). Most
+likely the game blocks re-sharing; it is a one-minute test and the highest-ceiling item in this section:
+equip Caress on both, gain one Power Charge, count charges on both.
+
+### Costs vs the Invoker cold version
+
+- Knight replaces Invoker: lose Grace (Spirit from armour) and I am the Thunder (Shock). Shock must come from the
+  Squire's lightning weapon or the player's gear. Eternal Rage (100 Spirit) + Summon Squire must fit in base Spirit.
+- Echo factor stays 6.8 (no Thrilling Chase); Leaf the Crusade adds x1.15 on bosses; Empowered Attack 20% increased
+  applies if Echoing's Empower counts as an Empowered Attack (inference).
+- Squire must be alive and in Presence when the fight starts; one glove slot goes to Caress.
+
+### Tests
+
+1. Squire wearing Caress: does a Squire Power Charge gain appear on the player? Does Serpent's Egg double it?
+2. Caress on both: does one gain loop to max?
+3. Squire Siphoning Strike consumes Shock from the player's hits.
+4. Squire's Sniper's Mark consumed by the player's crit: whose Frenzy?
