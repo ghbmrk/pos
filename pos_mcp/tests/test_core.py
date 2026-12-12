@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from pos_mcp import core  # noqa: E402
 
-SPEC = {"pob_sha": "601768b", "class": "Sorceress", "ascendancy": "Stormweaver", "level": 90,
+SPEC = {"pob_sha": "76a451c", "class": "Sorceress", "ascendancy": "Stormweaver", "level": 90,
         "main_skill": {"gem": "Spark"}, "tiers": ["mid"]}
 
 
@@ -139,10 +139,10 @@ def test_catalogue_queries_are_compact_and_quotable():
     assert e["supports_adding"] and "note" not in e
     assert "note" in core.enablers("generatescharges")          # case-sensitive type names get a hint, not silence
     x = core.explain("keystone", "eldritch battery")
-    assert x["ok"] and "Convert 100% of maximum Energy Shield to maximum Mana" in x["text"]
+    assert x["ok"] and any(t.startswith("Convert 100% of maximum Energy Shield to maximum Mana") for t in x["text"])
     u = core.explain("unique", "Dream Fragments")
     assert "You cannot be Chilled or Frozen" in u["text"] and "all_lines" not in u
-    assert core.explain("skill", "Cyclone")["status"] == "unresolved"   # PoE1-only name on the pinned data
+    assert core.explain("skill", "Cyclonee Bogus")["status"] == "unresolved"   # Cyclone itself exists at 1.0
 
 
 def test_slate_validate_preflight_and_refusals():
@@ -241,7 +241,7 @@ def test_sweep_job_attack_skill_needs_a_weapon(tmp_path):
     """Real engine (I12): Boneshatter has no damage on the gearless seed; a plain mace base makes it evaluate."""
     import yaml
     from pos_mcp import jobs
-    (tmp_path / "spec.yaml").write_text(yaml.safe_dump({"pob_sha": "601768b", "class": "Warrior", "ascendancy": "Titan", "level": 90,
+    (tmp_path / "spec.yaml").write_text(yaml.safe_dump({"pob_sha": "76a451c", "class": "Warrior", "ascendancy": "Titan", "level": 90,
                                                       "main_skill": {"gem": "Boneshatter"}, "tiers": ["mid"]}))
     assert jobs.sweep_job(str(tmp_path / "spec.yaml"), "keystone", str(tmp_path), top=3, workers=2, search=False) == 1
     assert not (tmp_path / "sweep.json").exists()

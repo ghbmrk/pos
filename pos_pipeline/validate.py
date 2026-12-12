@@ -254,6 +254,10 @@ def _check_companion(spec, cat, cls, resolve, add) -> None:
     for i, sk in enumerate(comp.skills):
         p = f"companion.skills[{i}]"
         skill = resolve("skill", sk.gem, f"{p}.gem")
+        allowed = a.get("skill_types_any")
+        if allowed and skill and not set(allowed) & set(skill.get("skill_types") or []):
+            add("error", "companion_skill_type", f"{p}.gem",
+                f"{comp.kind} can only use skills of type {' or '.join(allowed)}; {skill.get('name', sk.gem)!r} has none")
         sub = _CompanionGroup(sk.supports)
         _check_supports(sub, cat, skill, _prefixed(resolve, p), _prefixed_add(add, p))
 

@@ -34,6 +34,16 @@ def fake_registry(monkeypatch):
     return reg
 
 
+@pytest.fixture
+def pending_registry(monkeypatch):
+    """A pending actor (the real Squire went available at the 1.0 repin, K4); the loud-failure path must still hold."""
+    reg = {"squire": {"status": "pending", "requires": {"class": "Duelist", "ascendancy": "Knight"},
+                      "unknowns": ["Squire gear slots"], "model": None, "gear_slots": None, "min_skills": 1,
+                      "max_skills": None, "skill_effects": {}}}
+    monkeypatch.setattr(data, "actors", lambda: reg)
+    return reg
+
+
 # ---- schema ------------------------------------------------------------------------------------------------
 def test_companion_parses():
     s = spec(companion=COMP)
@@ -53,11 +63,19 @@ def test_companion_structural_errors(bad):
 
 
 # ---- validator ---------------------------------------------------------------------------------------------
-def test_real_squire_is_pending_and_fails_loudly(cat):  # noqa: F811
+def test_pending_actor_fails_loudly_in_validation(cat, pending_registry):  # noqa: F811
     rep = validate(spec(companion=COMP), cat)
     msg = [i.message for i in rep.errors if i.code == "actor_unavailable"]
     assert msg and "Squire gear slots" in msg[0]
-    assert "actor_requires" in codes(rep)          # real squire needs Duelist/Knight
+    assert "actor_requires" in codes(rep)          # squire needs Duelist/Knight
+
+
+def test_real_squire_is_available_at_1_0(cat):  # noqa: F811
+    """K4: 1.0 data fills the Squire; it needs Duelist/Knight and only takes Melee/Warcry/Mark skills."""
+    rep = validate(spec(companion=COMP), cat)
+    assert "actor_unavailable" not in codes(rep)
+    assert {"actor_requires", "companion_skill_type"} <= codes(rep)  # Fireball is a spell
+    assert data.actors()["squire"]["model"] == "separate_build"
 
 
 def test_unknown_kind(cat):  # noqa: F811
@@ -96,7 +114,7 @@ def test_actor_requires_every_variant(cat, fake_registry):  # noqa: F811
 
 
 # ---- effects -----------------------------------------------------------------------------------------------
-def test_pending_actor_raises_everywhere():
+def test_pending_actor_raises_everywhere(pending_registry):
     comp = spec(companion=COMP).companion
     with pytest.raises(actors.ActorUnavailable, match="Squire gear slots"):
         actors.effects_for(comp, ["FireballPlayer"])
@@ -235,7 +253,7 @@ def test_model_for_pending_stub_and_available(fake_registry):
         actors.model_for("squire")
 
 
-def test_pending_squire_stays_loud_in_run():
+def test_pending_squire_stays_loud_in_run(pending_registry):
     from pos_pipeline.orchestrate import run
     s = spec(companion=COMP)
     with pytest.raises(actors.ActorUnavailable, match="pending"):

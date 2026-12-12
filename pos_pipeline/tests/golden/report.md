@@ -1,7 +1,7 @@
 # Ranked report: Sorceress Stormweaver L90, Spark
 
 - Objective metric: `FullDPS` (PoB output, one config profile `pinnacle_boss` for every variant). FullDPS: upper bound
-- Engine: PoB-PoE2 pin `601768b`. Tiers: starter, mid.
+- Engine: PoB-PoE2 pin `76a451c`. Tiers: starter, mid.
 - Source of numbers: PoB calculations unless marked: `~` = price model estimate, `proxy` = benchmark density proxy, `ASSUMPTION` = owner-tunable constant, not game data. Variants and items are tool output, not advice.
 - Preflight estimate: 2 seed(s) x 2 tier(s) x 2 slot(s), ~9,546 engine evals, ~7.4 min wall (rates: data/rates.yaml)
 
@@ -70,11 +70,11 @@ Axis `ascendancy`: best FullDPS per value, by tier (winner in bold).
 
 ## Benchmarks
 
-- `arbiter_ash` (boss, patch 0.5.2): Arbiter of Ash (pinnacle).
+- `arbiter_ash` (boss, patch 1.0.0): Arbiter of Ash (pinnacle).
   - ASSUMPTION constants (owner-tunable, not game data): gates.ttk_s_max, uptime
-- `breach_t15` (pack, patch 0.5.2): Breach in a tier-15+ waystone (density proxy, not real seconds).
+- `breach_t15` (pack, patch 1.0.0): Breach in a tier-15+ waystone (density proxy, not real seconds).
   - ASSUMPTION constants (owner-tunable, not game data): gates.clear_s_max, monsters.magic.count, monsters.normal.count, monsters.rare.count, spread_radius_m
-- `arbiter_ash_uber` (boss, patch 0.5.2): Arbiter of Ash, uber (the hard setting).
+- `arbiter_ash_uber` (boss, patch 1.0.0): Arbiter of Ash, uber (the hard setting).
   - incomplete, unsourced inputs: life, hits.basic_attack.physical, hits.basic_attack.fire (metrics depending on them are n/a, never guessed)
   - ASSUMPTION constants (owner-tunable, not game data): gates.ttk_s_max, uptime
 

@@ -2,7 +2,7 @@
 # Whirling Slash for Cyclone (whirlwind ground pickup), a Huntress for the Duelist/Knight, Whirling Slash as the Squire's damage.
 # Everything about the Squire is ASSUMED (data/squire_assumed.yaml). Run (one weapon slot each, cheap):
 #   python -m pos_pipeline run examples/squire_assumed_ground.yaml weapon='Akoyan Spear' --assumed --realloc-rounds 0 --out OUT
-pob_sha: "601768b"
+pob_sha: "76a451c"
 class: Huntress
 level: 90
 main_skill: { gem: Whirling Slash }

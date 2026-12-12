@@ -4,7 +4,7 @@
 # Run: python -m pos_pipeline play "Knight Squire + Cyclone" --slate examples/play/squire_cyclone_slate.yaml weapon='Akoyan Spear' \
 #        --assumed --assume "..." --out OUT
 slate: 1
-pob_sha: "601768b"
+pob_sha: "76a451c"
 prompt: "Knight Squire + Cyclone"
 brief:
   benchmarks: [arbiter_ash]
@@ -15,7 +15,7 @@ candidates:
   - name: "Ground painter, armour"
     archetype: { defence: armour, engine: squire_ground }
     spec: &base
-      pob_sha: "601768b"
+      pob_sha: "76a451c"
       class: Huntress
       ascendancy: Ritualist
       level: 90

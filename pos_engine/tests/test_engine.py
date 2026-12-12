@@ -17,9 +17,9 @@ Values are pinned to the PoB-PoE2 commit in pob/PINNED.md; if you bump the submo
 these drift, re-verify against the GUI and update them in the same commit.
 """
 
-FIREBALL_DPS = 124.833
+FIREBALL_DPS = 148.2396  # 1.0 pin 76a451c (0.5 pin 76a451c: 124.833)
 
-FIREBALL_AVG = 149.8
+FIREBALL_AVG = 177.8875  # 1.0 pin 76a451c (0.5: 149.8)
 
 def _spark_caster(engine):
     engine.new_build()

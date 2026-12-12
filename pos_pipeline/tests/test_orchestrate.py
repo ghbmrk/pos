@@ -11,7 +11,7 @@ from pos_pipeline.spec import parse_spec  # noqa: E402
 
 
 def spec(axes=None, tiers=("starter", "mid")):
-    d = {"pob_sha": "601768b", "class": "Sorceress", "ascendancy": "Stormweaver", "level": 90,
+    d = {"pob_sha": "76a451c", "class": "Sorceress", "ascendancy": "Stormweaver", "level": 90,
          "main_skill": {"gem": "Spark"}, "tiers": list(tiers)}
     if axes:
         d["axes"] = axes

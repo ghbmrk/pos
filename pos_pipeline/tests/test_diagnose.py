@@ -51,7 +51,7 @@ def test_the_unparsed_audit_line_is_dropped_by_pob_and_the_engine_says_so():
 
 
 def test_golden_diagnosis(cal):
-    """The audit's golden build: TTK binds (4.7x the gate), crit and added damage lead, Rakiata's Flow flips enemy-resistance levers."""
+    """The audit's golden build: TTK binds (4.7x the gate), crit and added damage lead, Rakiata's Flow flipped enemy-resistance levers at 0.5, not at 1.0."""
     d = D.diagnose(GOLDEN, "FullDPS", ["arbiter_ash"], cal=cal)
     assert d.binding == "ttk@arbiter_ash" and d.constraints[0].pressure > 4
     assert not d.failed
@@ -59,8 +59,10 @@ def test_golden_diagnosis(cal):
     assert "crit_chance" in top
     by = {p.id: p for p in d.probes}
     assert by["crit_chance"].gains["dps"] == pytest.approx(0.218, abs=0.02)   # the audit's +10% crit = +43.6% is two of these steps
-    assert by["enemy_res_all"].gains["dps"] < -0.05 and any("REVERSED" in n for n in by["enemy_res_all"].notes)   # audit lie 3: true, not a lie
-    assert by["pen_lightning"].status == "inert"                                                                      # audit lie 2: inverted resistances negate penetration
+    # 0.5: Rakiata's Flow inverted resistances on every hit, so lowering enemy resistance hurt and penetration was inert.
+    # 1.0 (PoB 76a451c): it only affects Empowered skills, Spark is not one, so both levers work normally again.
+    assert by["enemy_res_all"].gains["dps"] > 0.05 and not any("REVERSED" in n for n in by["enemy_res_all"].notes)
+    assert by["pen_lightning"].status != "inert"
     assert by["life"].gains["survive@arbiter_ash"] > 0 and by["life"].gains["ttk@arbiter_ash"] == 0
 
 

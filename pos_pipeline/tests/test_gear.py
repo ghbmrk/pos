@@ -66,12 +66,12 @@ def seed(cat, eng):
 
 def test_unparsed_mods_are_never_offered(cat, pool, eng):
     real = default_index().mods
-    mods = {k: v for k, v in real.items() if v["group"] == "WeaponSpellDamage"}
+    mods = {k: v for k, v in real.items() if v["group"] == "IncreasedCastSpeed"}  # 1.0: wands no longer roll WeaponSpellDamage
     mods["PosBogus1"] = {"type": "Prefix", "level": 1, "group": "PosBogus", "affix": "", "keys": ["wand"], "vals": [1],
                          "text": ["Your spells summon a friendly dragon"]}
     g = GearSearcher(cat, pool, eng, index=ModIndex(mods), metric="FullDPS", unique_prices={})
     opts = g.affix_options(BASES["weapon"])
-    assert "PosBogus" not in opts and "WeaponSpellDamage" in opts
+    assert "PosBogus" not in opts and "IncreasedCastSpeed" in opts
     assert g.rejected == ["PosBogus1"]
 
 

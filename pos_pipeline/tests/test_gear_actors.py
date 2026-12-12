@@ -88,9 +88,20 @@ def run(player, comp, tier="mid", **kw):
                              slots=("weapon", "amulet"), **kw)
 
 
-def test_pending_actor_fails_loudly():
+@pytest.fixture
+def pending_squire(monkeypatch):
+    """The real Squire went available at the 1.0 repin (K4); pending-path tests use a pending copy."""
+    import copy
+    from pos_pipeline import data as _data
+    reg = copy.deepcopy(_data.actors())
+    reg["squire"].update(status="pending", unknowns=["Squire gear slots"], model=None, budget_share=None)
+    monkeypatch.setattr(_data, "actors", lambda: reg)
+    return reg
+
+
+def test_pending_actor_fails_loudly(pending_squire):
     with pytest.raises(ActorUnavailable) as e:
-        run(FakeSearcher(1.0), FakeSearcher(1.0))        # real registry: squire is pending
+        run(FakeSearcher(1.0), FakeSearcher(1.0))        # pending registry
     assert "squire" in str(e.value) and e.value.unknowns
 
 

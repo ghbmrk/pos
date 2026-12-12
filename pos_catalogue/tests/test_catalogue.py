@@ -87,14 +87,14 @@ def test_get_missing_raises(small):
 
 @pytest.fixture(scope="module")
 def real():
-    return Catalogue.load(CATALOGUE_DIR / "601768b.json")
+    return Catalogue.load(CATALOGUE_DIR / "76a451c.json")
 
 
 def test_committed_catalogue_shape(real):
     d = real.data
-    assert d["pob_sha"].startswith("601768b") and d["schema"] == 2
+    assert d["pob_sha"].startswith("76a451c") and d["schema"] == 2
     assert len(d["skills"]) > 300 and len(d["supports"]) > 500 and len(d["bases"]) > 1000
-    assert len(d["classes"]) == 8 and len(d["keystones"]) > 20 and len(d["notables"]) > 1000
+    assert len(d["classes"]) == 10 and len(d["keystones"]) > 20 and len(d["notables"]) > 1000
     assert all(s["skill_types"] for s in d["skills"] if not s.get("no_skill_data"))
     ids = [s["id"] for s in d["skills"] + d["supports"]]
     assert len(ids) == len(set(ids))
@@ -104,9 +104,9 @@ def test_real_resolve_and_compatibility(real):
     fb = real.resolve("skill", "fireball").entry
     assert fb["id"] == "FireballPlayer" and "Fire" in fb["skill_types"] or "Spell" in fb["skill_types"]
     supported = {s["name"] for s in real.supporting(fb["id"])}
-    assert "Fire Penetration I" in supported and "Abiding Hex" not in supported
+    assert "Fire Penetration II" in supported and "Abiding Hex" not in supported
     assert real.resolve("support", "fire penetration").status == "unresolved"
-    assert any(s["name"] == "Fire Penetration I" for s in real.resolve("support", "fire penetration").suggestions)
+    assert any(s["name"] == "Fire Penetration II" for s in real.resolve("support", "fire penetration").suggestions)
     assert real.resolve("ascendancy", "Deadeye").entry["class"] == "Ranger"
     assert real.resolve("keystone", "zealots oath").status == "exact"
     assert real.resolve("base", "Aberrant Sledge").status == "exact"
@@ -144,7 +144,7 @@ def test_explain_kinds(real):
     s = real.explain("support", "SupportAbidingHexPlayer")
     assert "Curse" in s["text"][0] and s["require_types"] == ["AppliesCurse"]
     k = real.explain("keystone", "Ancestral Bond")
-    assert "Your Totem Limit is doubled" in k["text"]
+    assert any(t.startswith("Your Totem Limit is doubled") for t in k["text"])
     with pytest.raises(KeyError):
         real.explain("keystone", "Nope")
 
@@ -184,4 +184,4 @@ def test_cli_explain_accepts_name_or_id(capsys):
     assert _json.loads(capsys.readouterr().out)["id"] == "SparkPlayer"
     assert main(["explain", "skill", "SparkPlayer"]) == 0
     capsys.readouterr()
-    assert main(["explain", "skill", "Cyclone"]) == 1
+    assert main(["explain", "skill", "Cyclonee Bogus"]) == 1

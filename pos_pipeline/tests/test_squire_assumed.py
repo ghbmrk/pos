@@ -42,7 +42,18 @@ def test_assumed_structural_errors(bad):
         spec({**COMP, "assumed": bad})
 
 
-def test_without_opt_in_squire_stays_pending(cat):  # noqa: F811
+@pytest.fixture
+def pending_squire(monkeypatch):
+    """The real Squire went available at the 1.0 repin (K4); pending-path tests use a pending copy."""
+    import copy
+    from pos_pipeline import data as _data
+    reg = copy.deepcopy(_data.actors())
+    reg["squire"].update(status="pending", unknowns=["Squire gear slots"], model=None, budget_share=None)
+    monkeypatch.setattr(_data, "actors", lambda: reg)
+    return reg
+
+
+def test_without_opt_in_pending_squire_stays_pending(cat, pending_squire):  # noqa: F811
     plain = dict(COMP); plain.pop("assumed")
     assert "actor_unavailable" in codes(validate(spec(plain), cat))
 
@@ -81,7 +92,7 @@ def test_assumed_profile_is_labelled_and_well_formed():
     assert all(x["id"] and x["text"] and x["check"] for x in prof["assumptions"])
     a = prof["actor"]
     assert set(a["gear_slots"]) <= set(SLOTS) and 0 < a["budget_share"] < 1 and a["status"] == "available"
-    assert data.actors()["squire"]["status"] == "pending", "the real registry must stay pending"
+    assert data.actors()["squire"]["status"] == "available", "K4 (1.0): the real Squire is sourced"
     for sid, sc in prof["scenarios"].items():
         assert sc["idea"] and isinstance(sc["effects"], list)
         for e in sc["effects"]:
@@ -167,14 +178,14 @@ def test_mcp_hides_refuses_and_flags_assumed_runs(tmp_path, monkeypatch):
     assert not core.compare("r1", "r2")["ok"] and "ASSUMED" in core.compare("r1", "r2")["error"]
     ok = core.compare("r1", "r2", include_assumed=True)
     assert ok["ok"] and "ASSUMED" in ok
-    refused = core.start_run({"pob_sha": "601768b", "class": "Huntress", "level": 90, "main_skill": {"gem": "Whirling Slash"}, "tiers": ["mid"],
+    refused = core.start_run({"pob_sha": "76a451c", "class": "Huntress", "level": 90, "main_skill": {"gem": "Whirling Slash"}, "tiers": ["mid"],
                               "companion": {"kind": "squire", "assumed": {"scenario": "ground_painter"}, "skills": [{"gem": "Whirling Slash"}],
                                             "gear": {"weapon": "Akoyan Spear"}}}, {"weapon": "Akoyan Spear"})
     assert not refused["ok"] and "allow_assumed" in refused["hint"]
 
 
 # ---- K3 wiring: the assumed overlay reaches the two-gear-set search ---------------------------------------------------------
-def test_two_actor_search_runs_only_with_the_overlay():
+def test_two_actor_search_runs_only_with_the_overlay(pending_squire):
     from pos_pipeline.tests.test_gear_actors import BASE as BASES, FakeSearcher
     from pos_pipeline.gear_actors import search_two_actors
     with pytest.raises(actors.ActorUnavailable):

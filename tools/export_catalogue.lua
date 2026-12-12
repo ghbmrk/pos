@@ -47,12 +47,21 @@ end
 local globalSrc = readfile(src .. "/Data/Global.lua")
 local stText = assert(globalSrc:match("\nSkillType = (%b{})"), "SkillType table not found in Global.lua")
 local SkillType = assert(loadstring("return " .. stText))()
-local stName = {}
-for k, v in pairs(SkillType) do stName[v] = k end
+-- Several names can share one id (1.0: Damage/Hit, MeleeSingleTarget/Strike, Triggers/TriggersOtherSkill, ...).
+-- Type sets list every alias; postfix require/exclude expressions use the alphabetically first (membership is alias-complete).
+local stNames = {}
+for k, v in pairs(SkillType) do stNames[v] = stNames[v] or {}; table.insert(stNames[v], k) end
+for _, l in pairs(stNames) do table.sort(l) end
 local function typeNames(list)
   if not list then return nil end
   local out = {}
-  for i, id in ipairs(list) do out[i] = stName[id] or tostring(id) end
+  for i, id in ipairs(list) do out[i] = stNames[id] and stNames[id][1] or tostring(id) end
+  return out
+end
+local function typeSet(list)
+  if not list then return nil end
+  local out = {}
+  for _, id in ipairs(list) do for _, n in ipairs(stNames[id] or { tostring(id) }) do out[#out + 1] = n end end
   return out
 end
 
@@ -92,12 +101,12 @@ for gid, g in pairs(gems) do
   }
   if s then
     e.description = s.description
-    e.skill_types = typeNames(s.skillTypes and (function()
+    e.skill_types = typeSet(s.skillTypes and (function()
       local l = {}; for id in pairs(s.skillTypes) do l[#l + 1] = id end; table.sort(l); return l end)())
     if isSupport then
       e.require_types = typeNames(s.requireSkillTypes)
       e.exclude_types = typeNames(s.excludeSkillTypes)
-      e.add_types = typeNames(s.addSkillTypes)
+      e.add_types = typeSet(s.addSkillTypes)
       e.family = s.gemFamily
     end
     e.cast_time = s.castTime
@@ -116,9 +125,10 @@ for fn in baseFiles:lines() do
   if fn:match("%.lua$") then
     local t = {}
     callGenerated(assert(loadfile(src .. "/Data/Bases/" .. fn)), t)
-    for name, b in pairs(t) do
+    for key, b in pairs(t) do
+      -- 1.0 files key some bases by metadata path ("Metadata/Items/..."); the display name is b.name
       bases[#bases + 1] = {
-        name = name, type = b.type, subtype = b.subType, tags = sorted_keys(b.tags or {}),
+        name = b.name or key, id = (b.name and b.name ~= key) and key or nil, type = b.type, subtype = b.subType, tags = sorted_keys(b.tags or {}),
         implicit = b.implicit, req_level = b.req and b.req.level,
         armour = b.armour, weapon = b.weapon,
       }
@@ -126,7 +136,7 @@ for fn in baseFiles:lines() do
   end
 end
 baseFiles:close()
-table.sort(bases, function(a, b) return a.name < b.name end)
+table.sort(bases, function(a, b) if a.name ~= b.name then return a.name < b.name end return (a.id or "") < (b.id or "") end)
 
 -- Uniques: text blocks, line 1 = name, line 2 = base type, then header lines (Variant:, Implicits: N, ...), then mod lines.
 -- Mod lines may carry `{variant:1,2}`, `{tags:...}`, `{range:..}` etc. prefixes; `{variant:}` is kept as `variants`, the rest dropped.

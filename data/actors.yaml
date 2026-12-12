@@ -5,22 +5,40 @@
 schema_version: 1
 actors:
   squire:
-    status: pending
+    # K4 (2026-12-12): filled from 1.0 data. PoB 76a451c ships the Summon Squire gem and skill data (Data/Gems.lua
+    # SkillGemSquireCompanion; Data/Skills/other.lua SquireCompanionPlayer/SquireCompanionSupport) but no calc code
+    # (no Squire/used_by_squire/mercenary_companion reference in Modules/ or Classes/), so model = separate_build.
+    status: available
     requires: { class: Duelist, ascendancy: Knight }
-    announced: "Knight (Duelist) + Summon Squire, PoE2 1.0, 2026-12-11 (poe-vault, mobalytics previews)"
-    unknowns:
-      - "Duelist/Knight absent from pinned catalogue; arrives with the 1.0 re-pin"
-      - "Squire gear slots"
-      - "how and how often Squire skills fire"
-      - "which Squire stats or effects pass to the player"
-      - "how the Squire scales (level, gear, player stats)"
-      - "whether PoB models the Squire and its gear (decides native_pob vs separate_build)"
-    model: null
-    gear_slots: null
-    # Multiple skills: owner, cmsg_01RxGYnd78N9kMbbAJ5pWDhUJuDwaMtpvSstLRZ33XFxUt (2026-11-24), superseding "one skill" (2026-11-23). Matches the ExileCon
-    # demo (Output Lag, 2026-11-06: Blood Hunt + Bloodhound's Mark). Upper limit unpublished: K4 fills it at 1.0 (C2).
+    granted_by: "Esteemed Mentor (Knight notable): Grants Skill: Summon Squire (catalogue 76a451c; poe2db.tw/us/Knight, 1.0)"
+    model: separate_build
+    model_source: "C11: PoB-PoE2 76a451c has no Squire calc code; the Squire is its own PoB build, cross-actor effects as config (docs/second-actor.md section 3)"
+    # Owner screenshot 2026-11-23 (cmsg_01RxGYnd78N9kMbbAJ5pWDhU2un2QXCcvoPiQQGN9c8Wbz): weapon, off-hand, body, helmet, gloves, boots; no
+    # jewellery or belt. 1.0 GGG text agrees ("outfitted with weapons and armor"). Off-hand is not searched (gear.py has no off-hand slot).
+    gear_slots: [weapon, body_armour, helmet, gloves, boots]
+    gear_source: "owner screenshot 2026-11-23 (C1); poe2db.tw/us/Knight 1.0 description: weapons and armor"
+    weapon_rule: "Can only use Non-Talisman Melee Martial Weapons (poe2db.tw/us/Summon_Squire, 1.0)"
+    # SquireCompanionSupport.requireSkillTypes (PoB 76a451c): only these skill types can be socketed into the Squire (C2).
+    skill_types_any: [Melee, Warcry, Mark]
     min_skills: 1
     max_skills: null
-    skills_source: "owner 2026-11-24 (cmsg_01RxGYnd78N9kMbbAJ5pWDhUJuDwaMtpvSstLRZ33XFxUt): Squire can use multiple skills; limit unpublished, re-check at 1.0 (C2)"
-    budget_share: null
+    skills_source: "owner 2026-11-24 (cmsg_01RxGYnd78N9kMbbAJ5pWDhUJuDwaMtpvSstLRZ33XFxUt): multiple skills. 1.0: Summon Squire is a Meta gem ('Place one or more Skill Gems into this Meta Gem's sockets'); no cap in PoB 76a451c or poe2db, so none enforced"
+    budget_share: null      # owner-tunable; the assumed runs use 0.25 (data/squire_assumed.yaml)
+    # Sourced mechanics (poe2db.tw/us/Summon_Squire and PoB SquireCompanionPlayer constantStats/stats, both 1.0). The separate_build
+    # companion build must apply these; they are listed, not yet wired as engine options.
+    mechanics:
+      level: "player level - 1 (mercenary_companion_level_equals_player_level_minus_1)"
+      attributes: "+6 to +120 to all Attributes by gem level 1-20 (+240 at 40); +25 to each Attribute per socketed gem requiring it, doubled for single-attribute gems; quality: +0-20 all"
+      damage_taken: "80% less (active_skill_minion_damage_taken_+%_final -80)"
+      skill_variety: "20% more Damage for each different Skill used in the past 8 seconds (dynamic_minion_skills_used_in_8_seconds_damage_+%_final 20)"
+      life: "Increases and Reductions to maximum Life instead apply to Toughness"
+      resistances: "+30% to all Elemental Resistances"
+      equipment_skills: "Cannot use Skills granted by Equipment, except block/parry"
+      reviving: "Reviving Companion (is_resummoning_minion); Minion + Companion types, so companion supports (Loyalty, Romira's Requital, Catha's Brilliance, Tangmazu's Thurible) apply (C10, C14)"
+      commands: "Command skills from Knight notables: Leap Slam (Engagement Training, Rapid Reposition), Shield Wall (Defensive Training, Bolstered Bulwark), Warcry (Mastery Training, Fervent Cry); each node: Squire 15% increased Skill Speed with Command Skills"
+      monster_base: "poe2db.tw/us/Squire (SquirePlayerSummoned): monster life 10%, damage 45%, attack time 1 s; Spectres.lua entry has no skills (weapon skills come from sockets)"
+    unknowns:
+      - "Squire AI: when it uses each socketed skill and whom it targets (C6); separate_build uses the stated uptime"
+      - "whether 'your Presence' item lines work on the Squire (C3) and charge sharing via Lochtonial Caress (C8): theory rulings in docs/build-echo-flicker-knight.md"
+      - "whether the Squire's weapon damage uses player-style weapon attacks or the 45% monster damage multiplier"
     skill_effects: {}

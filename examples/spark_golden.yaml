@@ -1,6 +1,6 @@
 # Golden end-to-end spec (G8b): one seed, one tier, two slots, the Arbiter, Arbiter uber (unsourced, stays incomplete) and Breach benchmarks. Run:
 #   python -m pos_pipeline run examples/spark_golden.yaml weapon='Acrid Wand' amulet='Lapis Amulet' --realloc-rounds 0 --out OUT
-pob_sha: "601768b"
+pob_sha: "76a451c"
 class: Sorceress
 ascendancy: Stormweaver
 level: 90

@@ -112,7 +112,7 @@ def test_assumed_squire_slate_needs_the_brief_opt_in_and_no_mixing():
     from pos_catalogue import Catalogue
     from pos_pipeline import load_slate
     path = Path(__file__).resolve().parents[2] / "examples" / "play" / "squire_cyclone_slate.yaml"
-    catalogue = Catalogue.load(pob_sha="601768b")
+    catalogue = Catalogue.load(pob_sha="76a451c")
     s = load_slate(path)
     assert validate_slate(s, catalogue).ok
     s.brief["assumed_ok"] = False

@@ -2,7 +2,7 @@
 # Slash for Cyclone, a Huntress for the Knight, Whirling Slash as the Squire's one skill. The Squire's gear search covers
 # weapon, gloves and boots only (Presence scenarios fix its body armour and helmet to the named uniques). Run with
 # tools/squire_channels.sh.
-pob_sha: "601768b"
+pob_sha: "76a451c"
 class: Huntress
 level: 90
 main_skill: { gem: Whirling Slash }
