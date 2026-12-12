@@ -21,7 +21,7 @@ def test_glory_support_is_gated_like_triggered_ones():
     """I13: PoB has no Glory, so Zerphi's Infamy reads as free damage; the support search and ablation skip it."""
     from pos_catalogue import Catalogue
     from pos_pipeline.supports import eligible, has_unmodelled_cost
-    cat = Catalogue.load(pob_sha="601768b")
+    cat = Catalogue.load(pob_sha="76a451c")
     z = cat.get("support", cat.resolve("support", "Zerphi's Infamy").entry["id"])
     assert has_unmodelled_cost(z)
     skill = cat.get("skill", cat.resolve("skill", "Boneshatter").entry["id"])
@@ -32,7 +32,7 @@ def test_glory_support_is_gated_like_triggered_ones():
 def test_use_condition_supports_are_unmodelled_costs():
     from pos_catalogue import Catalogue
     from pos_pipeline.supports import has_unmodelled_cost
-    cat = Catalogue.load(pob_sha="601768b")
+    cat = Catalogue.load(pob_sha="76a451c")
     get = lambda n: cat.get("support", cat.resolve("support", n).entry["id"])
-    assert all(has_unmodelled_cost(get(n)) for n in ["Hit and Run", "Ancestral Aid", "Catharsis", "Zerphi's Infamy"])
-    assert not any(has_unmodelled_cost(get(n)) for n in ["Garukhan's Resolve", "Daresso's Passion", "Brutality III"])
+    assert all(has_unmodelled_cost(get(n)) for n in ["Hit and Run", "Ancestral Aid", "Zerphi's Infamy"])  # Catharsis: "Disabled, does nothing" at 1.0
+    assert not any(has_unmodelled_cost(get(n)) for n in ["Daresso's Passion", "Brutality II"])  # 1.0: Garukhan's Resolve gained a Combo use condition; Brutality III removed

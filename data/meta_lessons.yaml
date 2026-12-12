@@ -166,7 +166,7 @@ patterns:
       - { game: poe2, era: "0.1 onward", evidence: recall, examples: [] }
     poe2:
       anchors:
-        - { kind: support, name: Lightning Penetration }
+        - { kind: support, name: Elemental Penetration }   # 1.0: Lightning Penetration removed
         - { kind: support, name: Potent Exposure }
         - { kind: notable, name: Stripped Defences }
         - { kind: notable, name: Turning of the Seasons }
@@ -291,7 +291,7 @@ patterns:
       anchors:
         - { kind: keystone, name: Ancestral Bond }
         - { kind: notable, name: Ancestral Artifice }
-        - { kind: notable, name: Ancestral Unity }
+        - { kind: notable, name: Ancestral Alacrity }   # 1.0: Ancestral Unity removed
         - { kind: notable, name: Fortified Location }
         - { kind: notable, name: Answered Call }
         - { kind: support, name: Fork }
@@ -341,7 +341,7 @@ patterns:
       anchors:
         - { kind: notable, name: Greatest Defence }
         - { kind: notable, name: Fortified Location }
-        - { kind: notable, name: Fast Metabolism }
+        - { kind: notable, name: Bloodthirsty }   # 1.0: Fast Metabolism removed
       search:
         - { kind: notable, text: while Leeching }
     levers: [life, armour, evasion, more_damage]
@@ -387,7 +387,7 @@ patterns:
       anchors:
         - { kind: keystone, name: Vaal Pact }
         - { kind: notable, name: Mystic Harvest }
-        - { kind: notable, name: Fast Metabolism }
+        - { kind: notable, name: Bloodthirsty }   # 1.0: Fast Metabolism removed
       search:
         - { kind: notable, text: Leech }
     levers: [life, more_damage]

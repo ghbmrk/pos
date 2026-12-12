@@ -3,7 +3,7 @@
 # Candidates are deliberately cheap (same bases, two searched slots); the ring unique stays in the final build, so its
 # ablation exercises the best-rare replacement. Claims are quotes from catalogue text only (no numbers).
 slate: 1
-pob_sha: "601768b"
+pob_sha: "76a451c"
 prompt: "lightning, cold or fire caster that handles Arbiter of Ash on a mid budget"
 brief:
   benchmarks: [arbiter_ash]
@@ -12,7 +12,7 @@ candidates:
   - name: "Spark with cold-immune ring"
     archetype: { defence: energy_shield }
     spec:
-      pob_sha: "601768b"
+      pob_sha: "76a451c"
       class: Sorceress
       ascendancy: Stormweaver
       level: 90
@@ -29,7 +29,7 @@ candidates:
   - name: "Ice Nova power charges"
     archetype: { defence: life }
     spec:
-      pob_sha: "601768b"
+      pob_sha: "76a451c"
       class: Sorceress
       ascendancy: Stormweaver
       level: 90
@@ -44,7 +44,7 @@ candidates:
   - name: "Flameblast channel"
     archetype: { defence: life }
     spec:
-      pob_sha: "601768b"
+      pob_sha: "76a451c"
       class: Sorceress
       ascendancy: Stormweaver
       level: 90

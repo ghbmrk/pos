@@ -18,7 +18,7 @@ GOLDEN = Path(__file__).parent / "golden" / "report.md"
 
 
 def spec(benchmarks=("arbiter_ash", "breach_t15", "arbiter_ash_uber")):
-    return parse_spec({"pob_sha": "601768b", "class": "Sorceress", "ascendancy": "Stormweaver", "level": 90,
+    return parse_spec({"pob_sha": "76a451c", "class": "Sorceress", "ascendancy": "Stormweaver", "level": 90,
                        "main_skill": {"gem": "Spark"}, "tiers": ["starter", "mid"], "benchmarks": list(benchmarks),
                        "axes": {"ascendancy": ["Stormweaver", "Chronomancer"]}})
 

@@ -113,6 +113,12 @@ class Catalogue:
         q = _norm(text)
         idx = self._index[kind]
         matches = [e for n, e in idx if n == q] if q else []
+        if len(matches) > 1 and kind == "skill":
+            # 1.0 data adds unique-item copies of gem skills under the same name (Spark: SparkPlayer and
+            # UniqueEarthboundTriggeredSparkPlayer); a bare name means the gem. Other duplicates stay ambiguous.
+            gems = [e for e in matches if not str(e.get("id", "")).startswith("Unique")]
+            if len(gems) == 1:
+                matches = gems
         if matches:
             return Resolution(kind, text, "exact" if len(matches) == 1 else "ambiguous", matches)
         names = {}

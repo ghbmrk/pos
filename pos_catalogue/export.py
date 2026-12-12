@@ -23,15 +23,30 @@ def pob_sha(pob_root: Path | None = None) -> str:
 def _latest_tree_dir(src: Path) -> Path:
     def key(p: Path):
         return tuple(int(x) for x in p.name.split("_"))
-    dirs = [p for p in (src / "TreeData").iterdir() if re.fullmatch(r"\d+(_\d+)*", p.name) and (p / "tree.json").exists()]
+    dirs = [p for p in (src / "TreeData").iterdir() if re.fullmatch(r"\d+(_\d+)*", p.name)
+            and ((p / "tree.json").exists() or (p / "tree.lua").exists())]
     if not dirs:
-        raise RuntimeError(f"no TreeData/<version>/tree.json under {src}")
+        raise RuntimeError(f"no TreeData/<version>/tree.json or tree.lua under {src}")
     return max(dirs, key=key)
+
+
+def _load_tree(tdir: Path) -> dict:
+    """tree.json when present; else tree.lua (PoB 1.0 ships only the Lua table) via LuaJIT + dkjson."""
+    if (tdir / "tree.json").exists():
+        return json.loads((tdir / "tree.json").read_text(encoding="utf-8"))
+    lj = bundled_luajit()
+    if lj is None:
+        raise RuntimeError("LuaJIT not built: run tools/build_luajit.sh")
+    rt = tdir.parents[2] / "runtime" / "lua"
+    code = ('package.path=[[%s/?.lua;]]..package.path; local t=dofile([[%s]]); '
+            'io.write(require("dkjson").encode(t))') % (rt, tdir / "tree.lua")
+    out = subprocess.run([str(lj), "-e", code], capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
 
 
 def export_tree(src: Path) -> dict:
     tdir = _latest_tree_dir(src)
-    tree = json.loads((tdir / "tree.json").read_text(encoding="utf-8"))
+    tree = _load_tree(tdir)
     classes, ascendancies = [], []
     for c in tree["classes"]:
         classes.append({"name": c["name"], "ascendancies": [a["name"] for a in c.get("ascendancies", [])]})

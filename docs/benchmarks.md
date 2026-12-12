@@ -141,3 +141,8 @@ Decision: current pre-1.0 data is used to build and validate now; data stays pin
 - Uber adds `DamageTaken -70%` ("Boss") in PoB, so DPS under Uber is already reduced; TTK = life / DPS must not apply it twice.
 
 **Filled:** Arbiter evasion 803, armour 4,099, life 4,274,058 (consistent with 147,381 x ~29), two hits (basic attack, chasm slam) from poe2db skill rows. **Unsourced (null, reported by the validator):** Arbiter uber life, level and hits (no poe2db row), Magic and Rare life multipliers (no poe2db page carries them; poe2wiki blocked). Unconfirmed: poe2db shows boss Damage 802 on the Monolith page and 1,259 on the boss page.
+
+## 8. 1.0 re-check (2026-12-12, G10)
+- Arbiter of Ash L74 numbers on poe2db 1.0 match 0.5 (life 4,274,058; armour 4,099; evasion 803; base damage 1,007-1,510). Magic x2.48 / Rare x8 / Unique x29 unchanged in repoe-fork 1.0.0.2.4; monsterLifeTable[83] unchanged at PoB 76a451c. Patch stamps moved to 1.0.0.
+- Uber Arbiter: still unsourced (no uber row on poe2db, no boss tables in repoe-fork, no numbers in the 1.0 patch notes; 1.0 Atlas difficulty nodes are now multi-choice).
+- Not yet in `hits`: GSDemonClawBossFlameSeedDonutNuke and GSDemonClawBossBulletHellDamageHigh deal 18,307-27,461 fire at L74 and cannot be blocked or parried (poe2db 1.0 skill rows). They look like avoid-or-die mechanics; adding them to `survive_all_hits` would fail every build, so they stay out until an owner call.

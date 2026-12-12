@@ -93,4 +93,6 @@ def test_triggered_supports_gated_unless_profile_allows(cat, seed):
         open_ = search_supports(cat, pool, seed, skill["id"], [], "FullDPS", slots=1, allow_triggered=None)
     assert fd not in gated.best.supports and fd not in [i for i, _ in gated.singles]
     assert any("gated out" in n and "Fiery Death" in n for n in gated.notes)
-    assert open_.best.supports == (fd,)   # ungated, the inflated FullDPS wins (the bug the gate prevents)
+    gated_ids = {s["id"] for s in eligible(cat, skill, [], None)} - {s["id"] for s in eligible(cat, skill, [], ())}
+    # ungated, an inflated gated support wins (the bug the gate prevents): Fiery Death at 0.5, Elemental Discharge at 1.0
+    assert len(open_.best.supports) == 1 and open_.best.supports[0] in gated_ids
